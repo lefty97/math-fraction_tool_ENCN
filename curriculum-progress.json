@@ -34,7 +34,7 @@
     "VC2M5N05": "learning",
     "VC2M5N08": "learning",
     "VC2M5M01": "learning",
-    "VC2M5M02": "learning",
+    "VC2M5M02": "taught",
     "VC2M5M03": "learning",
     "VC2M5SP02": "learning",
     "VC2M5ST02": "learning",
@@ -54,6 +54,8 @@
     "VC2M7N09": "learning",
     "VC2M7A03": "learning",
     "VC2M7M05": "learning",
-    "VC2M7P01": "learning"
+    "VC2M7P01": "learning",
+    "VC2M5N06": "taught",
+    "VC2M5N07": "taught"
   }
 }
