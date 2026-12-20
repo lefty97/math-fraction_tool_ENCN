@@ -23,9 +23,9 @@
     "VC2M6A02": "taught",
     "VC2M6M03": "taught",
     "VC2M7A02": "taught",
-    "VC2M4N02": "learning",
-    "VC2M4N07": "learning",
-    "VC2M4M02": "learning",
+    "VC2M4N02": "taught",
+    "VC2M4N07": "taught",
+    "VC2M4M02": "taught",
     "VC2M4M03": "learning",
     "VC2M4SP03": "learning",
     "VC2M4ST02": "learning",
@@ -56,6 +56,9 @@
     "VC2M7M05": "learning",
     "VC2M7P01": "learning",
     "VC2M5N06": "taught",
-    "VC2M5N07": "taught"
+    "VC2M5N07": "taught",
+    "VC2M4N05": "taught",
+    "VC2M4N10": "taught",
+    "VC2M4SP04": "taught"
   }
 }
