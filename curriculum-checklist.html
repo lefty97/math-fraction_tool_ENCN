@@ -23,7 +23,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #
 .strands{display:grid;gap:10px}.strand{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.strand summary{padding:13px 16px;cursor:pointer;font-weight:700;background:#f5f9fd}.strand summary:hover{background:#e8f3fc}.check{padding:13px 15px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.check h3{font-size:1rem;margin:0 0 4px}.code{font-size:.79rem;font-weight:700;letter-spacing:.025em;color:#3b738f}.check.taught{background:#f4fbf5}.check.learning{background:#fffbf3}.mark{font-weight:750;display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:8px 12px;border-radius:9px;border:1px solid transparent;font-size:.91rem;white-space:nowrap}.mark.taught{color:#176d38;border-color:#b8dec2;background:#e7f7ec}.mark.learning{color:#94530b;border-color:#f0d4a1;background:#fff2d9}.mark.not{color:#6c7985;border-color:#e0e9f0;background:#f2f6f9}.bar{height:9px;background:#e4edf4;border-radius:30px;overflow:hidden;margin:7px 0;display:flex}.bar i{display:block;height:100%;background:#2980b9}.bar i.progress-learning{background:#e7ae56}.statusLabel{font-size:.82rem;color:#617182}.readonly{display:flex;flex-wrap:wrap;gap:11px;align-items:center;justify-content:space-between;padding:12px 16px;background:#edf5fb;border:1px solid #cbdfea;border-radius:10px}.readonly a{font-size:.89rem}.loading{padding:30px;text-align:center;color:#587084}@media(max-width:600px){.check{grid-template-columns:1fr}.mark{justify-self:start;min-width:unset}.readonly{align-items:start;flex-direction:column}}</style></head><body><nav class="nav" aria-label="Teaching website"><a href="index.html">🍕 Fractions</a><a href="decimal.html">Decimals</a><a href="algebra.html">Algebra</a><a href="concept-diagnostic.html">Diagnostic</a><a href="journal.html" class="">📒 Learning Journal</a><a href="curriculum-checklist.html" class="active">✅ Curriculum Y4–7</a></nav><main><section class="hero"><div class="row"><div><div class="muted small">VICTORIAN CURRICULUM F–10 VERSION 2.0 · MATHEMATICS</div><h1>✅ Year 4–7 Curriculum Checklist</h1><p>All content-description codes from Levels 4, 5, 6 and 7, organized into six strands. Short teacher-friendly summaries are paraphrased; open VCAA for the exact official wording.</p></div><a class="button" href="journal.html">View learning journal</a></div>
 <div class="caution"><b>Teaching progress (view only):</b> ✓ 教過 / Taught = documented instruction or revision; △ 學習中 / Learning = partly introduced, assessed with guidance, or still being reinforced; — 未標記 / Unmarked = insufficient teaching evidence. This tracks what has been covered, not mastery or predicted NAPLAN results.</div>
 <p class="small muted">Official source: <a href="https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum" target="_blank" rel="noopener">VCAA Mathematics Curriculum 2.0</a>. Last reviewed: 20 Dec 2026. The coded descriptions form the checklist; optional elaborations are available at VCAA.</p></section>
-<div class="grid"><div class="stat"><strong id="total">104</strong>Total curriculum descriptions</div><div class="stat"><strong id="taught">0</strong>✓ 教過 / Taught</div><div class="stat"><strong id="learning">0</strong>△ 學習中 / Learning</div><div class="stat"><strong id="unmarked">104</strong>— 未標記 / Unmarked</div></div>
+<div class="grid"><div class="stat"><strong id="total">104</strong>Total curriculum descriptions</div><div class="stat"><strong id="taught">20</strong>✓ 教過 / Taught</div><div class="stat"><strong id="learning">32</strong>△ 學習中 / Learning</div><div class="stat"><strong id="unmarked">52</strong>— 未標記 / Unmarked</div></div>
 <div class="toolbar"><select id="grade" aria-label="Choose year level"><option value="all">All year levels</option><option value="4">Year 4</option><option value="5" selected>Year 5</option><option value="6">Year 6</option><option value="7">Year 7</option></select><select id="strandFilter" aria-label="Choose strand"><option value="all">All six strands</option><option value="Number">Number</option><option value="Algebra">Algebra</option><option value="Measurement">Measurement</option><option value="Space">Space</option><option value="Statistics">Statistics</option><option value="Probability">Probability</option></select><select id="status" aria-label="Filter teaching progress"><option value="all">All progress</option><option value="taught">✓ 教過 / Taught</option><option value="learning">△ 學習中 / Learning</option><option value="not">— 未標記 / Unmarked</option></select><input id="query" placeholder="Search descriptions or VC2M code…" aria-label="Search curriculum" style="flex:1;min-width:210px"></div>
 <div class="readonly"><span>🔒 <b>Read-only public view.</b> Changes are published only by an authorized repository editor. <span class="muted small" id="updated"></span></span><a href="https://github.com/lefty97/math-fraction_tool_ENCN/edit/main/curriculum-progress.json" target="_blank" rel="noopener noreferrer">Teacher: edit with GitHub sign-in</a></div>
 <div id="yearStats"></div><div id="items" class="strands"></div>
@@ -36,7 +36,8 @@ const DATA=[{"grade":4,"strand":"Number","code":"VC2M4N01","title":"Decimal plac
 const statusLabels={taught:"✓ 教過",learning:"△ 學習中",not:"— 未標記"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let published={},updated="";
+const BAKED_PROGRESS={"format":"vic-math-year4-7-public-readonly-v1","updated":"2026-12-20","teaching_status":{"VC2M4N01":"taught","VC2M4N03":"taught","VC2M4N04":"taught","VC2M4N06":"taught","VC2M4N08":"taught","VC2M4N09":"taught","VC2M4A01":"taught","VC2M4A02":"taught","VC2M4M01":"taught","VC2M4M04":"taught","VC2M4P01":"taught","VC2M5N01":"taught","VC2M5N02":"taught","VC2M5A01":"taught","VC2M5A02":"taught","VC2M5M04":"taught","VC2M6N04":"taught","VC2M6A02":"taught","VC2M6M03":"taught","VC2M7A02":"taught","VC2M4N02":"learning","VC2M4N07":"learning","VC2M4M02":"learning","VC2M4M03":"learning","VC2M4SP03":"learning","VC2M4ST02":"learning","VC2M5N03":"learning","VC2M5N04":"learning","VC2M5N05":"learning","VC2M5N08":"learning","VC2M5M01":"learning","VC2M5M02":"learning","VC2M5M03":"learning","VC2M5SP02":"learning","VC2M5ST02":"learning","VC2M5P01":"learning","VC2M6N02":"learning","VC2M6N03":"learning","VC2M6N05":"learning","VC2M6N07":"learning","VC2M6N08":"learning","VC2M6N09":"learning","VC2M6M01":"learning","VC2M6M02":"learning","VC2M7N02":"learning","VC2M7N05":"learning","VC2M7N06":"learning","VC2M7N07":"learning","VC2M7N09":"learning","VC2M7A03":"learning","VC2M7M05":"learning","VC2M7P01":"learning"}};
+let published=BAKED_PROGRESS.teaching_status,updated=BAKED_PROGRESS.updated;
 function getStatus(code){return published[code]==="taught"?"taught":published[code]==="learning"?"learning":"not"}
 function render(){
  const q=$("query").value.toLowerCase();
@@ -61,9 +62,10 @@ function render(){
 ["grade","strandFilter","status"].forEach(id=>$(id).addEventListener("change",render));
 $("query").addEventListener("input",render);
 async function load(){
- $("items").innerHTML='<div class="card loading">Loading teacher-approved teaching progress…</div>';
+ // Render the verified built-in snapshot immediately. A network request is optional.
+ render();
  try{
-  const response=await fetch("curriculum-progress.json?rev=20261220-v1",{cache:"no-store"});
+  const response=await fetch("curriculum-progress.json?rev=20261220-v2",{cache:"no-store"});
   if(!response.ok)throw Error("HTTP "+response.status);
   const doc=await response.json();
   if(doc.format!=="vic-math-year4-7-public-readonly-v1"||!doc.teaching_status||typeof doc.teaching_status!=="object")throw Error("Invalid progress data");
@@ -72,8 +74,9 @@ async function load(){
   published=doc.teaching_status;updated=doc.updated||"";
   render();
  }catch(error){
-  $("items").innerHTML='<div class="card"><b>Progress could not be loaded.</b> Refresh this page or try again later. The curriculum was not modified. <span class="muted small">'+esc(error.message)+'</span></div>';
-  $("updated").textContent="· Unable to load progress";
+  // Keep the static, verified progress visible even if Pages has not published JSON.
+  $("updated").textContent="· Updated "+updated+" · Showing verified snapshot";
+  console.warn("Live curriculum-progress.json unavailable; showing built-in snapshot:",error);
  }
 }
 load();
