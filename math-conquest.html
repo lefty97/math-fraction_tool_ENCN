@@ -82,13 +82,14 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.
 
 
 .hub-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.setup-hub{margin-top:13px;text-align:center;font-size:14px}.setup-hub a{color:#a9ddec;text-underline-offset:3px}.send-report-card{margin:15px 0 10px;padding:12px;background:#112d3c;border:1px solid #776345;border-radius:11px}.send-report-card h3{margin:0 0 9px;color:#ead6a5;font-size:17px}.send-report-card label{display:block;font-size:14px;font-weight:650;margin-bottom:6px}.report-name{width:100%;background:#102333;color:#eef6ff;border:1px solid #817254;border-radius:8px;padding:10px;font-size:16px}.send-report-card .hint{margin:8px 0;line-height:1.5}.report-send-status{margin:8px 0 0;font-size:13px;line-height:1.4;color:#c9d7e5}.report-send-status:empty{display:none}.report-sent{color:#8fe0af}.report-error{color:#ffb1af}
+.nap-chart{margin:12px 0;padding:10px;border:1px solid #66859e;border-radius:8px;font-size:13px}.nap-chart-scale{display:flex;justify-content:space-between;margin:0 2.5em 3px 4.5em;opacity:.8}.nap-bar-row{display:grid;grid-template-columns:4.2em 1fr 2.5em;align-items:center;gap:5px;margin:5px 0}.nap-bar-track{height:15px;background:#708ca22b;border-left:1px solid #7792a3}.nap-bar{height:100%;background:#53a6be;border-radius:0 3px 3px 0;min-width:2px}.nap-grid td,.nap-grid th{text-align:center!important;padding:7px!important}.nap-grid td{font-size:15px}.nap-grid{max-width:360px}
 </style></head>
 <body>
 <header><div><div class="eyebrow">Guardian Defense · Version A</div><h1>Math Conquest — The Hex Kingdom</h1><div class="subtitle" id="gameProfile">A turn-based strategy battle · Explorer vs. Guardian</div></div><div class="controls"><a class="btn hub-link" href="index.html" onclick="return leaveForLearningHub()">Learning site</a><button class="btn" id="rulesBtn">How to play</button><button class="btn" id="resetBtn">New game</button></div></header>
 <main><section class="arena"><div class="battleHeader"><div class="turn" id="turnLabel">Explorer's turn</div><div class="round" id="roundLabel">Round 1 / 14</div></div><div class="board-wrap"><div id="board" class="board" role="group" aria-label="19-hex kingdom map"></div></div><div class="maplegend"><span><i class="dot b"></i>Explorer</span><span><i class="dot g"></i>Guardian</span><span><i class="dot a"></i>Available move</span><span><i class="dot block"></i>Barrier</span><span>★ Basic · ★★ Standard · ★★★ Intermediate · ★★★★ Advanced</span><span>⚑ Current position</span></div><div class="statuscards"><div class="smallcard"><div class="name blue"><span id="explorerLabel" style="color:inherit;font-size:inherit">Warrior · Explorer</span> <span id="eTerr"></span></div><div class="meter"><i id="eMeter"></i></div><div class="smallrow"><span>Territories discovered</span><b id="eProgress"></b></div></div><div class="smallcard"><div class="name red">Teacher · Guardian <span id="gTerr"></span></div><div class="meter"><i id="gMeter" style="background:linear-gradient(90deg,#9b4568,#f98793)"></i></div><div class="smallrow"><span>Defense progress</span><b id="gProgress"></b></div></div></div></section>
 <aside class="side"><section class="panel action" id="actionPanel" aria-live="polite"></section><section class="panel"><h2>Explorer's quest</h2><div class="objectives" id="objectives"></div></section><section class="panel"><h2>Inventory</h2><div class="itemrow" id="inventory"></div></section><section class="panel logpanel"><h2>Battle journal</h2><ul id="journal" class="log"></ul></section></aside></main>
-<div class="modal" id="setup" lang="en"><div class="dialog setup-dialog" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><div class="modal-heading"><div><div data-zh="準備出征" class="eyebrow">Prepare the battle</div><h2 data-zh="歡迎來到六角王國" id="setupTitle">Welcome to the Hex Kingdom</h2></div><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="en" lang="en" aria-pressed="true">EN</button><button type="button" data-language="zh" lang="zh-Hant" aria-pressed="false">繁中</button></div></div><p data-zh="探索六個不同領地、取得守護者鑰匙，並在回合上限內攻克最終堡壘。守護者則設法阻止探索者完成任務。" class="setup-intro">Explore six territories, earn a Guardian Key and defeat the fortress before the turn limit. The Guardian tries to stop the Explorer.</p><div class="settings"><h3 data-zh="探索者設定" class="setup-section-title">Explorer settings</h3><label><span data-zh="探索者（Explorer）姓名" >Explorer name</span><input id="explorerName" type="text" value="Warrior" maxlength="30" placeholder="Enter player name" autocomplete="off"></label><div class="setup-pair"><label><span data-zh="題庫" >Question bank</span><select id="grade"><option data-zh="課堂進度（預設）" value="lesson" selected>Lesson Progress (default)</option><option data-zh="Year 5 NAPLAN 類題" value="5">Year 5 NAPLAN-style</option><option data-zh="Year 7 NAPLAN 類題" value="7">Year 7 NAPLAN-style</option></select></label><label><span data-zh="探索者難度" >Explorer difficulty</span><select id="difficulty"><option data-zh="★ 基礎" value="basic">★ Basic</option><option data-zh="★★ 標準（預設）" value="standard" selected>★★ Standard (default)</option><option data-zh="★★★ 進階" value="intermediate">★★★ Intermediate</option><option data-zh="★★★★ 高階" value="advanced">★★★★ Advanced</option></select></label></div><p data-zh="「課堂進度」依照原本的家教課程題庫出題，獨立於 NAPLAN 年級。難度選擇會調整地圖上的星等分布。" class="setup-hint">Lesson Progress is our tutoring question bank, independent of the NAPLAN-style year levels. The difficulty setting changes the mix of stars across the map.</p><h3 data-zh="守護者設定" class="setup-section-title">Guardian settings</h3><label><span data-zh="守護者（Guardian）模式" >Guardian mode</span><select id="mode"><option data-zh="骰子＋答題（推薦）" value="both" selected>Dice + questions (recommended)</option><option data-zh="骰子＋硬幣（不需答題）" value="dice">Dice + coin flip (no questions)</option></select></label><div class="setup-pair"><label><span data-zh="守護者難度" >Guardian difficulty</span><select id="guardianDifficulty"><option data-zh="★ 基礎－基本計算" value="basic">★ Basic — quick fundamentals</option><option data-zh="★★ 標準－生活數學" value="standard">★★ Standard — everyday math</option><option data-zh="★★★ 進階－Year 7 類題" value="intermediate">★★★ Intermediate — Year 7-style</option><option data-zh="★★★★ 高階（預設）" value="advanced" selected>★★★★ Advanced (default)</option></select></label><label><span data-zh="守護者答題總限時（兩題）" >Guardian time limit (two questions total)</span><select id="seconds"><option data-zh="15 秒・高手" value="15">15 seconds · Expert</option><option data-zh="25 秒・標準" value="25" selected>25 seconds · Standard</option><option data-zh="40 秒・輕鬆" value="40">40 seconds · Relaxed</option><option data-zh="60 秒・練習" value="60">60 seconds · Practice</option></select></label></div><p data-zh="守護者難度及計時僅適用於答題模式。兩題必須在共用的總限時內全部答對。" class="setup-hint">Guardian difficulty and timer apply only in question mode. Both questions must be answered correctly within the shared time limit.</p><h3 data-zh="遊戲長度" class="setup-section-title">Battle length</h3><label><span data-zh="探索者回合上限" >Explorer turn limit</span><select id="limit"><option data-zh="12 回合・困難" value="12">12 turns · Hard</option><option data-zh="14 回合・平衡" value="14" selected>14 turns · Balanced</option><option data-zh="18 回合・輕鬆" value="18">18 turns · Relaxed</option></select></label></div><footer class="setup-footer"><button data-zh="查看遊戲規則" type="button" id="setupRules" class="btn">How to play</button><button data-zh="開始遊戲" type="button" id="startBtn" class="btn primary">Start battle</button></footer><div class="setup-hub"><a data-zh="返回數學學習網站" href="index.html" onclick="return leaveForLearningHub()">Return to the learning site</a></div></div></div>
-<div class="modal" id="ruleModal" hidden lang="en"><div class="dialog guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="modal-heading"><div><div data-zh="數學攻防戰" class="eyebrow">Math Conquest</div><h2 data-zh="遊戲規則" id="guideTitle">Field guide</h2></div><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="en" lang="en" aria-pressed="true">EN</button><button type="button" data-language="zh" lang="zh-Hant" aria-pressed="false">繁中</button></div></div><p data-zh="這是一款 19 格六角形戰場的雙人回合制遊戲。由探索者先行，守護者接著行動，雙方各行動一次為一回合。" class="guide-intro">A two-player strategy game on 19 hexes. The Explorer goes first, followed by the Guardian. Each player takes one turn per round.</p><section class="guide-section"><h3 data-zh="勝利條件" >Victory conditions</h3><div class="win-guide"><div class="win-guide-card explorer-win"><h4 data-zh="探索者獲勝" >Explorer wins</h4><p data-zh="必須在回合上限內同時達成以下三項任務：" >Complete all three objectives before the turn limit:</p><ol><li data-zh="累計成功佔領六個不同的領地（不含 Start 和 Goal）。" >Capture six different territories (Start and Goal do not count).</li><li data-zh="從鑰匙格取得至少一枚 Guardian Key。" >Collect at least one Guardian Key from a key tile.</li><li data-zh="抵達終點堡壘（Goal）並答對 Boss Question。" >Reach Goal and answer the Boss Question correctly.</li></ol></div><div class="win-guide-card guardian-win"><h4 data-zh="守護者獲勝" >Guardian wins</h4><p data-zh="在探索者最後一回合結束前，阻止其完成全部三項任務。預設為 14 個探索者回合。" >Prevent the Explorer from completing all three objectives by the end of their final turn. The default limit is 14 Explorer turns.</p></div></div><p data-zh="即使領地後來被守護者奪走，曾成功佔領的探索紀錄仍然有效。已取得的鑰匙和道具也不會因領地易手而消失。" class="guide-note">Previously discovered territories still count even if the Guardian later captures them. Collected keys and items are not lost through recapture.</p></section><section class="guide-section"><h3 data-zh="探索者的回合" >Explorer’s turn</h3><ul><li data-zh="點選一個相鄰且亮起的六角格。答對一題數學題，即可移動到該格並取得領地。" >Select one adjacent highlighted hex. Answer one math question to move into and capture it.</li><li data-zh="答錯則留在原格，通常結束回合；可消耗 Shield Key 再挑戰一次。" >A wrong answer leaves the Explorer on the original tile and normally ends the turn. A Shield Key can allow a retry.</li><li data-zh="每一場遊戲中，格子的題型、星等難度及特殊效果皆固定；再次正式挑戰時會生成同主題、同難度的新題目。" >Each tile has a fixed topic, star difficulty, and special effect for that game. Each new challenge generates a new question at the same topic and level.</li><li data-zh="累計探索六個不同領地並取得鑰匙後，才能挑戰終點堡壘。" >The Explorer cannot enter Goal until they have discovered six territories and collected a key.</li></ul></section><section class="guide-section"><h3 data-zh="守護者的回合" >Guardian’s turn</h3><p data-zh="每回合選擇一種行動：留在原格設置路障，或擲骰子。也可以選擇跳過。" >Choose one action: stay and fortify your current hex, or roll the die. You may also pass.</p><div class="guide-scroll"><table class="guide-dice"><colgroup><col class="roll-col"><col><col></colgroup><thead><tr><th data-zh="骰子" >Roll</th><th data-zh="不答題模式" >No questions</th><th data-zh="答題模式" >Question mode</th></tr></thead><tbody><tr><th scope="row"><span class="guide-die">⚀</span> 1</th><td data-zh="跳過回合，留在原格。" colspan="2">Pass. Stay on the current hex.</td></tr><tr><th scope="row"><span class="guide-die">⚁ ⚂ ⚃</span> 2–4</th><td data-zh="選相鄰格後擲硬幣。正面：移動並佔領；反面：留在原格。" >Choose a neighbor and flip a coin. Heads: move and capture. Tails: stay.</td><td data-zh="選相鄰格，在總限時內答對兩題才能移動並佔領；否則留在原格。" >Choose a neighbor. Answer both timed questions correctly to move and capture. Otherwise stay.</td></tr><tr><th scope="row"><span class="guide-die">⚄</span> 5</th><td data-zh="交換任意兩格（Start 與 Goal 除外），不需擲硬幣或答題。" colspan="2">Swap any two hexes except Start and Goal. No coin or questions.</td></tr><tr><th scope="row"><span class="guide-die">⚅</span> 6</th><td data-zh="選相鄰格並直接移動、佔領，不需擲硬幣或答題。" colspan="2">Choose an adjacent hex and capture it immediately. No coin or questions.</td></tr></tbody></table></div><p data-zh="守護者一回合只能完成一項行動，不能在完成移動、交換或設置路障後再次行動。" class="guide-note">One action per Guardian turn: you cannot fortify, swap, or move again after completing another action.</p></section><section class="guide-section"><h3 data-zh="地形交換（骰出 5）" >Battlefield swap — roll 5</h3><ul><li data-zh="在地圖上任選兩個不同格子，按下 Exchange positions 確認交換。Start 與 Goal 位置固定。" >Choose two different hexes anywhere on the map, then confirm Exchange positions. Start and Goal are fixed.</li><li data-zh="交換的是整個格子：題型、難度、道具、領地所有權及站在該格的角色旗幟都會一起移動，相鄰路線也會立即更新。" >The entire hex moves: topic, difficulty, item, ownership, and any player standing on it. The board’s neighboring connections update immediately.</li><li data-zh="交換不算新佔領、不會額外獲得道具，也不會抹去累積探索紀錄。交換即用完守護者回合。" >Swapping does not count as a new capture, give a new reward, or erase earlier discoveries. It uses the entire Guardian turn.</li></ul></section><section class="guide-section"><h3 data-zh="臨時路障" >Temporary barrier</h3><ul><li data-zh="選擇 Stay &amp; fortify，在守護者所在格子放置路障。不需擲骰子或答題，並用完本回合。" >Choose Stay &amp; fortify to place a barrier on the Guardian’s current hex, without rolling or answering questions. This ends the Guardian turn.</li><li data-zh="路障維持到探索者下一回合結束。不得封鎖 Start 或 Goal，也不能堵住所有合法移動路線。" >The barrier lasts through the next Explorer turn. Start and Goal cannot be blocked, and it cannot remove every legal movement option.</li><li data-zh="探索者可消耗一枚 Shield Key 破解路障，再挑戰該格題目。" >An Explorer can spend one Shield Key to break the barrier and attempt the tile question.</li></ul></section><section class="guide-section"><h3 data-zh="道具與陷阱" >Items and traps</h3><div class="guide-items"><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🗝</div><div><h4 data-zh="守護者鑰匙" >Guardian Key</h4><p data-zh="解鎖終點堡壘的必要道具，取得後不會因領地易手而失去。" >Required to unlock the final fortress. Once collected, it cannot be lost through recapture.</p></div></div><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🥾</div><div><h4 data-zh="雙步靴" >Double-Step Boots</h4><p data-zh="成功佔領後可消耗一雙靴子，在同一回合額外挑戰一個相鄰格。每回合最多一次額外移動。" >Spend one pair after a successful capture to attempt one extra adjacent hex in the same turn. At most one extra move per turn.</p></div></div><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🛡</div><div><h4 data-zh="防禦鑰匙" >Shield Key</h4><p data-zh="消耗一枚即可破解路障，或在答錯後以新題目再挑戰一次。" >Spend one to break a barrier OR retry one failed challenge with a new question.</p></div></div><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🕸</div><div><h4 data-zh="陷阱" >Snare trap</h4><p data-zh="使探索者下一回合無法使用雙步靴。不會扣除回合、探索紀錄、鑰匙或其他道具。" >Prevents the Explorer from using Boots during the next turn. It does not take away a turn, discoveries, keys, or other items.</p></div></div></div><p data-zh="每個格子的道具或陷阱只會觸發一次。探索者需成功佔領格子才可觸發，不會因守護者交換地形而觸發。" class="guide-note">A reward or trap triggers only once per tile. The Explorer earns rewards by capturing the hex, not by the Guardian swapping it.</p></section><section class="guide-section"><h3 data-zh="領地攻防與地圖" >Combat and the map</h3><ul><li data-zh="雙方可以奪回領地。若成功佔領對手所在格，對手會退回最近的己方領地；若沒有己方領地則退到其他可用格。" >Both players may recapture territories. If a successful capture targets an occupied hex, the defending player retreats to their nearest owned territory, or another available tile if none remains.</li><li data-zh="兩位玩家不能停在同一格。探索者的 Start 受到保護，守護者不能佔領。" >Two players cannot occupy the same hex. The Explorer’s Start is protected from Guardian capture.</li><li data-zh="每場新遊戲會隨機分配題型、難度和特殊格子。課堂進度、Year 5 NAPLAN 類題及 Year 7 NAPLAN 類題為獨立題庫。" >At the start of a new game, topics, difficulty, and special tiles are randomly distributed. Lesson Progress, Year 5 NAPLAN-style, and Year 7 NAPLAN-style use separate question banks.</li><li data-zh="遊戲結束後可輸入學生姓名，按下寄送學習報告給老師。只有主動確認寄送才會傳送姓名與雙方作答紀錄；也能下載 HTML 或 CSV 作為備份。" >After the game, enter the student’s name and choose Send learning report to teacher. The name and both players’ answer records are sent only when you choose Send. Download the HTML or CSV as a backup.</li></ul></section><footer class="guide-footer"><button data-zh="關閉遊戲規則" id="closeRules" class="btn primary" type="button">Close field guide</button></footer></div></div>
+<div class="modal" id="setup" lang="en"><div class="dialog setup-dialog" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><div class="modal-heading"><div><div data-zh="準備出征" class="eyebrow">Prepare the battle</div><h2 data-zh="歡迎來到六角王國" id="setupTitle">Welcome to the Hex Kingdom</h2></div><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="en" lang="en" aria-pressed="true">EN</button><button type="button" data-language="zh" lang="zh-Hant" aria-pressed="false">繁中</button></div></div><p data-zh="探索六個不同領地、取得守護者鑰匙，並在回合上限內攻克最終堡壘。守護者則設法阻止探索者完成任務。" class="setup-intro">Explore six territories, earn a Guardian Key and defeat the fortress before the turn limit. The Guardian tries to stop the Explorer.</p><div class="settings"><h3 data-zh="探索者設定" class="setup-section-title">Explorer settings</h3><label><span data-zh="探索者（Explorer）姓名" >Explorer name</span><input id="explorerName" type="text" value="Warrior" maxlength="30" placeholder="Enter player name" autocomplete="off"></label><div class="setup-pair"><label><span data-zh="題庫" >Question bank</span><select id="grade"><option data-zh="課堂進度（預設）" value="lesson" selected>Lesson Progress (default)</option><option data-zh="Year 5 NAPLAN 類題" value="5">Year 5 NAPLAN-style</option><option data-zh="Year 7 NAPLAN 類題" value="7">Year 7 NAPLAN-style</option></select></label><label><span data-zh="探索者難度" >Explorer difficulty</span><select id="difficulty"><option data-zh="★ 基礎" value="basic">★ Basic</option><option data-zh="★★ 標準（預設）" value="standard" selected>★★ Standard (default)</option><option data-zh="★★★ 進階" value="intermediate">★★★ Intermediate</option><option data-zh="★★★★ 高階" value="advanced">★★★★ Advanced</option></select></label></div><p data-zh="課堂進度維持原家教題庫。Year 5 著重基礎數感、分數、生活應用與圖表；Year 7 加入負數、比例、百分比、代數、複合圖形與進階資料判讀。各年級四個星等均使用獨立題型。" class="setup-hint">Lesson Progress keeps the tutoring question bank. Year 5 focuses on number sense, fractions, everyday problems and data; Year 7 adds integers, ratio, percentages, algebra, composite geometry and deeper data interpretation. Each year has four distinct question tiers.</p><h3 data-zh="守護者設定" class="setup-section-title">Guardian settings</h3><label><span data-zh="守護者（Guardian）模式" >Guardian mode</span><select id="mode"><option data-zh="骰子＋答題（推薦）" value="both" selected>Dice + questions (recommended)</option><option data-zh="骰子＋硬幣（不需答題）" value="dice">Dice + coin flip (no questions)</option></select></label><div class="setup-pair"><label><span data-zh="守護者難度" >Guardian difficulty</span><select id="guardianDifficulty"><option data-zh="★ 基礎－基本計算" value="basic">★ Basic — quick fundamentals</option><option data-zh="★★ 標準－生活數學" value="standard">★★ Standard — everyday math</option><option data-zh="★★★ 進階－Year 7 類題" value="intermediate">★★★ Intermediate — Year 7-style</option><option data-zh="★★★★ 高階（預設）" value="advanced" selected>★★★★ Advanced (default)</option></select></label><label><span data-zh="守護者答題總限時（兩題）" >Guardian time limit (two questions total)</span><select id="seconds"><option data-zh="15 秒・高手" value="15">15 seconds · Expert</option><option data-zh="25 秒・標準" value="25" selected>25 seconds · Standard</option><option data-zh="40 秒・輕鬆" value="40">40 seconds · Relaxed</option><option data-zh="60 秒・練習" value="60">60 seconds · Practice</option></select></label></div><p data-zh="守護者難度及計時僅適用於答題模式。兩題必須在共用的總限時內全部答對。" class="setup-hint">Guardian difficulty and timer apply only in question mode. Both questions must be answered correctly within the shared time limit.</p><h3 data-zh="遊戲長度" class="setup-section-title">Battle length</h3><label><span data-zh="探索者回合上限" >Explorer turn limit</span><select id="limit"><option data-zh="12 回合・困難" value="12">12 turns · Hard</option><option data-zh="14 回合・平衡" value="14" selected>14 turns · Balanced</option><option data-zh="18 回合・輕鬆" value="18">18 turns · Relaxed</option></select></label></div><footer class="setup-footer"><button data-zh="查看遊戲規則" type="button" id="setupRules" class="btn">How to play</button><button data-zh="開始遊戲" type="button" id="startBtn" class="btn primary">Start battle</button></footer><div class="setup-hub"><a data-zh="返回數學學習網站" href="index.html" onclick="return leaveForLearningHub()">Return to the learning site</a></div></div></div>
+<div class="modal" id="ruleModal" hidden lang="en"><div class="dialog guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="modal-heading"><div><div data-zh="數學攻防戰" class="eyebrow">Math Conquest</div><h2 data-zh="遊戲規則" id="guideTitle">Field guide</h2></div><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="en" lang="en" aria-pressed="true">EN</button><button type="button" data-language="zh" lang="zh-Hant" aria-pressed="false">繁中</button></div></div><p data-zh="這是一款 19 格六角形戰場的雙人回合制遊戲。由探索者先行，守護者接著行動，雙方各行動一次為一回合。" class="guide-intro">A two-player strategy game on 19 hexes. The Explorer goes first, followed by the Guardian. Each player takes one turn per round.</p><section class="guide-section"><h3 data-zh="勝利條件" >Victory conditions</h3><div class="win-guide"><div class="win-guide-card explorer-win"><h4 data-zh="探索者獲勝" >Explorer wins</h4><p data-zh="必須在回合上限內同時達成以下三項任務：" >Complete all three objectives before the turn limit:</p><ol><li data-zh="累計成功佔領六個不同的領地（不含 Start 和 Goal）。" >Capture six different territories (Start and Goal do not count).</li><li data-zh="從鑰匙格取得至少一枚 Guardian Key。" >Collect at least one Guardian Key from a key tile.</li><li data-zh="抵達終點堡壘（Goal）並答對 Boss Question。" >Reach Goal and answer the Boss Question correctly.</li></ol></div><div class="win-guide-card guardian-win"><h4 data-zh="守護者獲勝" >Guardian wins</h4><p data-zh="在探索者最後一回合結束前，阻止其完成全部三項任務。預設為 14 個探索者回合。" >Prevent the Explorer from completing all three objectives by the end of their final turn. The default limit is 14 Explorer turns.</p></div></div><p data-zh="即使領地後來被守護者奪走，曾成功佔領的探索紀錄仍然有效。已取得的鑰匙和道具也不會因領地易手而消失。" class="guide-note">Previously discovered territories still count even if the Guardian later captures them. Collected keys and items are not lost through recapture.</p></section><section class="guide-section"><h3 data-zh="探索者的回合" >Explorer’s turn</h3><ul><li data-zh="點選一個相鄰且亮起的六角格。答對一題數學題，即可移動到該格並取得領地。" >Select one adjacent highlighted hex. Answer one math question to move into and capture it.</li><li data-zh="答錯則留在原格，通常結束回合；可消耗 Shield Key 再挑戰一次。" >A wrong answer leaves the Explorer on the original tile and normally ends the turn. A Shield Key can allow a retry.</li><li data-zh="每一場遊戲中，格子的題型、星等難度及特殊效果皆固定；再次正式挑戰時會生成同主題、同難度的新題目。" >Each tile has a fixed topic, star difficulty, and special effect for that game. Each new challenge generates a new question at the same topic and level.</li><li data-zh="累計探索六個不同領地並取得鑰匙後，才能挑戰終點堡壘。" >The Explorer cannot enter Goal until they have discovered six territories and collected a key.</li></ul></section><section class="guide-section"><h3 data-zh="守護者的回合" >Guardian’s turn</h3><p data-zh="每回合選擇一種行動：留在原格設置路障，或擲骰子。也可以選擇跳過。" >Choose one action: stay and fortify your current hex, or roll the die. You may also pass.</p><div class="guide-scroll"><table class="guide-dice"><colgroup><col class="roll-col"><col><col></colgroup><thead><tr><th data-zh="骰子" >Roll</th><th data-zh="不答題模式" >No questions</th><th data-zh="答題模式" >Question mode</th></tr></thead><tbody><tr><th scope="row"><span class="guide-die">⚀</span> 1</th><td data-zh="跳過回合，留在原格。" colspan="2">Pass. Stay on the current hex.</td></tr><tr><th scope="row"><span class="guide-die">⚁ ⚂ ⚃</span> 2–4</th><td data-zh="選相鄰格後擲硬幣。正面：移動並佔領；反面：留在原格。" >Choose a neighbor and flip a coin. Heads: move and capture. Tails: stay.</td><td data-zh="選相鄰格，在總限時內答對兩題才能移動並佔領；否則留在原格。" >Choose a neighbor. Answer both timed questions correctly to move and capture. Otherwise stay.</td></tr><tr><th scope="row"><span class="guide-die">⚄</span> 5</th><td data-zh="交換任意兩格（Start 與 Goal 除外），不需擲硬幣或答題。" colspan="2">Swap any two hexes except Start and Goal. No coin or questions.</td></tr><tr><th scope="row"><span class="guide-die">⚅</span> 6</th><td data-zh="選相鄰格並直接移動、佔領，不需擲硬幣或答題。" colspan="2">Choose an adjacent hex and capture it immediately. No coin or questions.</td></tr></tbody></table></div><p data-zh="守護者一回合只能完成一項行動，不能在完成移動、交換或設置路障後再次行動。" class="guide-note">One action per Guardian turn: you cannot fortify, swap, or move again after completing another action.</p></section><section class="guide-section"><h3 data-zh="地形交換（骰出 5）" >Battlefield swap — roll 5</h3><ul><li data-zh="在地圖上任選兩個不同格子，按下 Exchange positions 確認交換。Start 與 Goal 位置固定。" >Choose two different hexes anywhere on the map, then confirm Exchange positions. Start and Goal are fixed.</li><li data-zh="交換的是整個格子：題型、難度、道具、領地所有權及站在該格的角色旗幟都會一起移動，相鄰路線也會立即更新。" >The entire hex moves: topic, difficulty, item, ownership, and any player standing on it. The board’s neighboring connections update immediately.</li><li data-zh="交換不算新佔領、不會額外獲得道具，也不會抹去累積探索紀錄。交換即用完守護者回合。" >Swapping does not count as a new capture, give a new reward, or erase earlier discoveries. It uses the entire Guardian turn.</li></ul></section><section class="guide-section"><h3 data-zh="臨時路障" >Temporary barrier</h3><ul><li data-zh="選擇 Stay &amp; fortify，在守護者所在格子放置路障。不需擲骰子或答題，並用完本回合。" >Choose Stay &amp; fortify to place a barrier on the Guardian’s current hex, without rolling or answering questions. This ends the Guardian turn.</li><li data-zh="路障維持到探索者下一回合結束。不得封鎖 Start 或 Goal，也不能堵住所有合法移動路線。" >The barrier lasts through the next Explorer turn. Start and Goal cannot be blocked, and it cannot remove every legal movement option.</li><li data-zh="探索者可消耗一枚 Shield Key 破解路障，再挑戰該格題目。" >An Explorer can spend one Shield Key to break the barrier and attempt the tile question.</li></ul></section><section class="guide-section"><h3 data-zh="道具與陷阱" >Items and traps</h3><div class="guide-items"><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🗝</div><div><h4 data-zh="守護者鑰匙" >Guardian Key</h4><p data-zh="解鎖終點堡壘的必要道具，取得後不會因領地易手而失去。" >Required to unlock the final fortress. Once collected, it cannot be lost through recapture.</p></div></div><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🥾</div><div><h4 data-zh="雙步靴" >Double-Step Boots</h4><p data-zh="成功佔領後可消耗一雙靴子，在同一回合額外挑戰一個相鄰格。每回合最多一次額外移動。" >Spend one pair after a successful capture to attempt one extra adjacent hex in the same turn. At most one extra move per turn.</p></div></div><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🛡</div><div><h4 data-zh="防禦鑰匙" >Shield Key</h4><p data-zh="消耗一枚即可破解路障，或在答錯後以新題目再挑戰一次。" >Spend one to break a barrier OR retry one failed challenge with a new question.</p></div></div><div class="guide-item"><div class="guide-item-icon" aria-hidden="true">🕸</div><div><h4 data-zh="陷阱" >Snare trap</h4><p data-zh="使探索者下一回合無法使用雙步靴。不會扣除回合、探索紀錄、鑰匙或其他道具。" >Prevents the Explorer from using Boots during the next turn. It does not take away a turn, discoveries, keys, or other items.</p></div></div></div><p data-zh="每個格子的道具或陷阱只會觸發一次。探索者需成功佔領格子才可觸發，不會因守護者交換地形而觸發。" class="guide-note">A reward or trap triggers only once per tile. The Explorer earns rewards by capturing the hex, not by the Guardian swapping it.</p></section><section class="guide-section"><h3 data-zh="領地攻防與地圖" >Combat and the map</h3><ul><li data-zh="雙方可以奪回領地。若成功佔領對手所在格，對手會退回最近的己方領地；若沒有己方領地則退到其他可用格。" >Both players may recapture territories. If a successful capture targets an occupied hex, the defending player retreats to their nearest owned territory, or another available tile if none remains.</li><li data-zh="兩位玩家不能停在同一格。探索者的 Start 受到保護，守護者不能佔領。" >Two players cannot occupy the same hex. The Explorer’s Start is protected from Guardian capture.</li><li data-zh="每場新遊戲隨機分配題型、難度和特殊格子。三套題庫互相獨立。NAPLAN 類題依據官方公開試題及能力描述原創，不是真實考題或官方能力級別。" >New games randomize topics, difficulty and special tiles. The three question banks are separate. NAPLAN-style items are original practice questions informed by released ACARA papers and proficiency descriptions; stars are not official NAPLAN proficiency levels.</li><li data-zh="遊戲結束後可輸入學生姓名，按下寄送學習報告給老師。只有主動確認寄送才會傳送姓名與雙方作答紀錄；也能下載 HTML 或 CSV 作為備份。" >After the game, enter the student’s name and choose Send learning report to teacher. The name and both players’ answer records are sent only when you choose Send. Download the HTML or CSV as a backup.</li></ul></section><footer class="guide-footer"><button data-zh="關閉遊戲規則" id="closeRules" class="btn primary" type="button">Close field guide</button></footer></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rand(0,a.length-1)], fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(8)), f=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
@@ -118,8 +119,368 @@ function curriculumName(){return S?.grade===5?'Year 5 NAPLAN-style':S?.grade===7
 
 const starCount=t=>Math.max(1,Math.min(4,t.level-1));
 const tierName=t=>tierNames[starCount(t)-1];
+// Independent, original NAPLAN-style banks informed by ACARA's 2015–16 released
+// Year 5 and Year 7 numeracy papers and current proficiency level descriptions.
+// Stars are game tiers, not official NAPLAN proficiency bands.
+const naplanDifficultyProfiles={
+ basic:{normal:[2,2,2,2,2,2,3,3,3,3,4],key:3,boots:3,shield:3,trap:2,camp:2,boss:3},
+ standard:{normal:[2,2,3,3,3,3,3,4,4,4,5],key:4,boots:4,shield:3,trap:3,camp:3,boss:4},
+ intermediate:{normal:[3,3,3,4,4,4,4,4,5,5,5],key:5,boots:5,shield:4,trap:4,camp:4,boss:5},
+ advanced:{normal:[3,4,4,4,5,5,5,5,5,5,5],key:5,boots:5,shield:5,trap:5,camp:5,boss:5}
+};
+const napShape=['Shape & symmetry','Shape & symmetry','◇'];
+const napY5Topics=[...topicPool.filter(t=>t[0]!=='Fraction algebra'),napShape];
+const napY7Topics=[...topicPool.filter(t=>t[0]!=='Fraction algebra'),...year7Topics,napShape];
+const napInt=(a,b)=>rand(a,b);
+const napN=(a,b)=>rand(a,b);
+const napP=pick;
+const napFmt=x=>fmt(+x.toFixed(8));
+const napQ=(text,answer)=>mk(text,answer,'number',napFmt(answer));
+const napFrac=(text,a,b)=>mk(text,a/b,'fraction',reduceFraction(a,b));
+const napTime=(text,m)=>mk(text,(m%1440+1440)%1440,'time',timeText(m));
+const napChoice=(text,answer,wrong)=>{
+ const a=String(answer),choices=[a,...new Set(wrong.map(String).filter(v=>v!==a))];
+ if(choices.length<4)throw Error('Invalid NAPLAN choice: '+text);
+ return {...mk(text,a,'choice',a),choices:shuffle(choices.slice(0,4))};
+};
+function napMC(q,wrong){
+ const render=v=>q.kind==='time'?timeText(v):q.kind==='coordinate'?'('+v.join(', ')+')':typeof v==='string'?v:napFmt(v);
+ const opts=[String(q.display)],same=(a,b)=>answerMatches(parseAnswer(a,q.kind),parseAnswer(b,q.kind),q.kind);
+ for(const v of wrong){let s=render(v);if(!opts.some(o=>same(o,s)))opts.push(s)}
+ if(opts.length<4)return q; // No artificial distractors: retain a short-answer item.
+ return {...q,choices:shuffle(opts.slice(0,4))};
+}
+const napMoney=c=>'$'+(c/100).toFixed(2);
+const napTable=(headers,rows)=>'<table class="two-way-table"><thead><tr>'+headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((x,i)=>i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function napBars(labels,vals,step=1){
+ const max=Math.max(...vals),end=Math.ceil(max/step)*step;
+ return '<table class="two-way-table nap-chart" aria-label="Bar graph"><thead><tr><th>Day</th><th>0 – '+end+'</th><th>Count</th></tr></thead><tbody>'+labels.map((x,i)=>'<tr><th scope="row">'+esc(x)+'</th><td><div class="nap-bar-track"><div class="nap-bar" style="width:'+(vals[i]/end*100)+'%"></div></div></td><td>'+vals[i]+'</td></tr>').join('')+'</tbody></table>';
+}
+function napDots(vals){
+ let lo=Math.min(...vals),hi=Math.max(...vals);
+ return napTable(Array.from({length:hi-lo+1},(_,i)=>lo+i),[Array.from({length:hi-lo+1},(_,i)=>'●'.repeat(vals.filter(v=>v===lo+i).length)||'—')]);
+}
+function napScale(unit,base,step,marked){
+ return napTable(['Scale ('+unit+')',...Array.from({length:6},(_,i)=>i===0?base:i===5?base+step*5:'│')],[['Pointer',...Array.from({length:6},(_,i)=>i===marked?'▲':'·')]]);
+}
+function napShaded(rows,cols,count){
+ const indices=shuffle(Array.from({length:rows*cols},(_,i)=>i)).slice(0,count);
+ return napGrid(rows,cols,Object.fromEntries(indices.map(i=>[Math.floor(i/cols)+':'+i%cols,'■'])));
+}
+function napGrid(rows,cols,cells){
+ return '<table class="two-way-table nap-grid" aria-label="Grid diagram"><thead><tr><th></th>'+Array.from({length:cols},(_,i)=>'<th>'+String.fromCharCode(65+i)+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:rows},(_,r)=>'<tr><th>'+(r+1)+'</th>'+Array.from({length:cols},(_,c)=>'<td>'+esc(cells[r+':'+c]||'·')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function naplan5Question(t,k=starCount(t)){
+ const a=napN(3,9),b=napN(2,8),c=napN(2,7),d=napN(2,6),n=napN(12,49),x=napN(4,15);
+ switch(t.topic){
+ case 'Place value':{
+  let v=napN(12345,98765),p=napP([10,100,1000]),digit=Math.floor(v/p)%10;
+  if(k===1)return napMC(napQ('What is the value of the digit '+digit+' <em>in the '+(p===10?'tens':p===100?'hundreds':'thousands')+' place</em> in '+v.toLocaleString('en-US')+'?',digit*p),[digit,digit*p*10,v-p,digit*p/10]);
+  if(k===2){let base=napN(12,98)*1000+a*100+b*10+c;return napQ('A library has '+base.toLocaleString('en-US')+' books. What number is '+(a*1000+b*10).toLocaleString('en-US')+' more?',base+a*1000+b*10)}
+  if(k===3){let h=napN(11,89),hund=napN(10,29);return napQ('A number is made from '+h+' thousands, '+hund+' hundreds and '+b+' ones. What is the number?',h*1000+hund*100+b)}
+  let total=napN(30,75)*1000,part=napN(10,25)*1000+a*100+b*10+c;return napQ('Two towns have '+total.toLocaleString('en-US')+' residents altogether. One has '+part.toLocaleString('en-US')+' residents. How many live in the other town?',total-part);
+ }
+ case 'Rounding':{
+  let v=napN(1301,9800),p=k===1?10:100,r=Math.round(v/p)*p;
+  if(k<=2)return napMC(napQ('Round '+v.toLocaleString('en-US')+' to the nearest '+p+'.',r),[r-p,r+p,Math.floor(v/1000)*1000,Math.round(v/10)*10]);
+  if(k===3){let count=napN(15,89)*100;return napQ('A crowd size rounds to '+count+' to the nearest 100. What is the greatest possible whole-number crowd size?',count+49)}
+  let u=napN(13,39)*100+napN(11,89),w=napN(21,47)*100+napN(11,89);return napMC(napQ('Estimate '+u+' + '+w+' by rounding <strong>each</strong> number to the nearest 100 first.',Math.round(u/100)*100+Math.round(w/100)*100),[u+w,Math.floor(u/100)*100+Math.floor(w/100)*100,Math.ceil(u/100)*100+Math.ceil(w/100)*100,Math.round((u+w)/100)*100]);
+ }
+ case 'Decimals':{
+  let p=napN(11,89),q=napN(11,89),r=napN(120,980);
+  if(k===1){let z=napN(21,89);return napChoice('Which decimal is closest to '+napFmt(z/10)+'?',napFmt((z*10+1)/100),[napFmt((z*10-8)/100),napFmt((z*10+9)/100),napFmt(z/100)])}
+  if(k===2)return napMC(napQ('A ribbon is '+napFmt(p/100)+' m long. Another ribbon is '+napFmt(q/100)+' m long. What is their total length in metres?',(p+q)/100),[(p+q)/10,Math.abs(p-q)/100,(p+q+10)/100]);
+  if(k===3)return napQ('A sandwich costs '+napMoney(r)+'. A drink costs '+napMoney(p*5)+'. How much change from $20 for '+napMoney(r)+' and '+napMoney(p*5)+'?',(2000-r-p*5)/100);
+  let cost=napN(225,395),other=napN(125,295);return napQ('A shopper has $30. They buy '+d+' tickets at '+napMoney(cost)+' each and a snack for '+napMoney(other)+'. How much money is left, in dollars?',(3000-d*cost-other)/100);
+ }
+ case 'Fractions':{
+  let den=napP([5,6,8,10,12]),num=napN(1,den-2),v=napN(1,den-num-1);
+  if(k===1){if(rand(0,1)){let cols=napP([4,5]),rows=napP([2,3]),count=napN(1,rows*cols-1);return napMC(napFrac('Each square is the same size. What fraction of the grid is shaded?'+napShaded(rows,cols,count),count,rows*cols),[(rows*cols-count)+'/'+(rows*cols),count+'/'+(rows*cols+1),count+'/'+(rows*cols-1)])}return napMC(napFrac('A cake is cut into '+den+' equal slices. '+num+' slices are eaten. What fraction remains?',den-num,den),[num+'/'+den,(den-num)+'/'+(den+1),(den-num)+'/'+(den-1)])}
+  if(k===2){let g=napN(3,12),m=napP([3,4,5,6]);return napMC(napQ('There are '+g*m+' children. '+f(1,m)+' of them walk to school. How many walk?',g),[g*m-m,m,g*(m-1),g*m])}
+  if(k===3)return napMC(napFrac('A jug is '+f(num,den)+' full. Another '+f(v,den)+' of the jug is added. What fraction is full now?',num+v,den),[(num+v)+'/'+(2*den),num+'/'+den,(den-num-v)+'/'+den,(num+v)+'/'+(den+1)]);
+  let group=napN(2,6)*den;return napQ('There are '+group+' stickers. '+f(num,den)+' are red and '+f(v,den)+' are blue. The rest are green. How many are green?',group*(den-num-v)/den);
+ }
+ case 'Fraction ↔ decimal':{
+  let u=napN(1,9),v=napN(11,89);
+  if(k===1)return napMC(napQ('Which decimal is equal to '+f(u,10)+'?',u/10),[u/100,u,u/1000]);
+  if(k===2)return napMC(napQ('Write '+f(v,100)+' as a decimal.',v/100),[v/10,v,v/1000]);
+  if(k===3){let den=napP([4,5,20,25,50]),num=napN(1,den-1);return napQ('Which decimal is equivalent to '+f(num,den)+'?',num/den)}
+  let den=napP([4,5,10,20]),num=napN(1,den-1),p=num/den;return napChoice('Which length is greatest?',napFmt(p+.01)+' m',[reduceFraction(num,den)+' m',napFmt(p-.01)+' m',napFmt(p-.02)+' m']);
+ }
+ case 'Percentages':{
+  let amount=napN(3,12)*20;
+  if(k===1)return napChoice('Half of the '+amount+' seats are filled. What percentage are filled?','50%',['25%','10%','75%']);
+  if(k===2)return napMC(napQ('A club has '+amount+' members. 10% are absent. How many are absent?',amount/10),[amount/2,amount-10,amount/5]);
+  if(k===3){let p=napP([25,50]);return napMC(napQ('A stall sold '+amount+' tickets. '+p+'% were child tickets. How many were adult tickets?',amount*(100-p)/100),[amount*p/100,amount-p,amount/10,amount])}
+  let price=napN(10,39)*100+napP([0,20,40,50,60,80]);return napQ('A backpack costs '+napMoney(price)+'. It is on sale for 10% off. What is the sale price in dollars?',price*.9/100);
+ }
+ case 'Factors':{
+  if(k===1){let v=2*n;return napChoice('Which number is odd and greater than '+v+'?',String(v+1),[v,v+2,v-1])}
+  if(k===2){let g=napN(3,9),total=g*a;return napMC(napQ('A teacher arranges '+total+' pencils into '+g+' equal groups. How many are in each group?',a),[g+total,a+1,total-g])}
+  if(k===3){let g=napN(3,8);return napChoice('Which number is a multiple of both '+g+' and '+(g+1)+'?',String(g*(g+1)),[g*(g+1)+g,g*(g+1)+g+1,g*(g+1)+1])}
+  let total=a*b+c;return napQ('A bus seats '+a+' children. A group of '+total+' children needs to travel together. What is the minimum number of buses needed?',Math.ceil(total/a));
+ }
+ case 'Inverse operations':{
+  if(k===1)return napQ('□ + '+a+' = '+(x+a)+'. What number belongs in the box?',x);
+  if(k===2)return napMC(napQ('□ × '+a+' = '+(a*x)+'. Find the missing number.',x),[a*x,a*x-a,x+a]);
+  if(k===3)return napQ('A number is doubled, then '+b+' is added. The result is '+(2*x+b)+'. What is the number?',x);
+  return napChoice('A baker packs '+(a*b)+' biscuits equally into '+a+' boxes, then puts '+c+' extra biscuits in each. Which number sentence finds the number in each box?',a*b+' ÷ '+a+' + '+c,[a*b+' ÷ ('+a+' + '+c+')',a*b+' − '+a+' + '+c,a*b+' × '+a+' + '+c]);
+ }
+ case 'Patterns & algebra':{
+  let start=napN(2,18),step=napN(3,9);
+  if(k===1)return napQ('What comes next? '+[start,start+step,start+step*2,start+step*3].join(', ')+', ...',start+4*step);
+  if(k===2){let s=napN(2,5);return napQ('Find the missing term: '+[s,s*2,'□',s*8,s*16].join(', ')+'.',s*4)}
+  if(k===3){let rows=[[1,start],[2,start+step],[3,start+step*2],[4,'?']];return napQ('The pattern grows by the same amount each time. How many tiles are in Figure 4?'+napTable(['Figure','Tiles'],rows),start+3*step)}
+  let m=napN(7,12);return napQ('A row of '+m+' square tables placed edge to edge seats '+(2*m+2)+' people (one seat on each exposed edge). How many people can sit at '+(m+a)+' tables arranged the same way?',2*(m+a)+2);
+ }
+ case 'Mixed operations':{
+  if(k===1)return napMC(napQ('There are '+a+' trays of '+b+' muffins. '+c+' more muffins are added. How many muffins altogether?',a*b+c),[a+b+c,a*(b+c),a*b-c]);
+  if(k===2)return napQ('A class collects '+(a*b*4)+' cans over '+a+' days, the same number per day. How many cans does it collect in '+b+' days at this rate?',b*b*4);
+  if(k===3){let count=napN(15,35),size=napN(4,8);return napQ('A club has '+count+' members. Each needs '+size+' cards. Cards are sold in packs of 10. How many packs must the club buy?',Math.ceil(count*size/10))}
+  let total=napN(8,15)*10,adult=napN(3,6),child=napN(2,4);return napQ('A group of '+(a+b)+' people buys '+a+' adult tickets at $'+adult+' and '+b+' child tickets at $'+child+'. A booking fee of $'+c+' is added. What is the total cost in dollars?',a*adult+b*child+c);
+ }
+ case 'Time':{
+  let st=napN(7,15)*60+napP([5,10,15,20,25,30,35,40,45,50,55]),duration=napN(3,12)*5;
+  if(k===1)return napMC(napTime('A class starts at '+timeText(st)+' and lasts '+duration+' minutes. When does it finish?',st+duration),[st+duration+60,st+duration-10,st+duration+15]);
+  if(k===2)return napQ('A game starts at '+timeText(st)+' and ends at '+timeText(st+duration+60)+'. How many minutes does it last?',duration+60);
+  if(k===3){let t1=st+15,t2=t1+35,t3=t2+40;return napMC(napTime('A passenger must arrive by '+timeText(t2+25)+'. Which is the latest bus they can take?'+napTable(['Depart','Arrive'],[[timeText(t1),timeText(t1+20)],[timeText(t2),timeText(t2+20)],[timeText(t3),timeText(t3+20)],[timeText(t3+30),timeText(t3+50)]]),t2),[t1,t3,t3+30])}
+  let first=18*60+napN(10,40),end=first+napN(4,6)*60+napN(20,45);return napQ('A performance starts at '+timeText(first)+' and finishes at '+timeText(end)+(end>=1440?' the following morning': ' the same evening')+'. There is a '+(a*5)+'-minute break. How many minutes of performance are there, excluding the break?',end-first-a*5);
+ }
+ case 'Measurement & units':{
+  if(k===1){let s=napP([['the mass of a school bag','kilograms'],['the length of a pencil','centimetres'],['the distance between two towns','kilometres'],['the amount of medicine in a spoon','millilitres']]);return napChoice('Which unit is most suitable for measuring '+s[0]+'?',s[1],['kilograms','centimetres','kilometres','millilitres'].filter(v=>v!==s[1]))}
+  if(k===2)return napMC(napQ('A ribbon measures '+a+' m and '+(b*10)+' cm. How long is it in centimetres?',a*100+b*10),[a*10+b*10,a*100+b,a+b*10]);
+  if(k===3){let tick=napP([25,50,100]),p=napN(1,4),base=napN(0,4)*tick;return napMC(napQ('The marks on this measuring scale are evenly spaced. What reading does the arrow show in mL?'+napScale('mL',base,tick,p),base+p*tick),[base+(p+1)*tick,base+(p-1)*tick,p*tick+base+tick*5])}
+  let bottles=napN(3,7),size=napP([250,375,500,750]),p=napN(1,2)*100;return napQ('A container holds '+bottles+' bottles of '+size+' mL each. '+p+' mL is poured out. How many millilitres remain?',bottles*size-p);
+ }
+ case 'Area & perimeter':{
+  if(k===1){let cols=napN(3,6),rows=napN(2,5),count=napN(3,rows*cols-1);return napMC(napQ('Each square represents 1 square metre. What is the shaded area in square metres?'+napShaded(rows,cols,count),count),[rows*cols,rows+cols,rows*cols-count,count+1])}
+  if(k===2)return napMC(napQ('A rectangular pen is '+a+' m long and '+b+' m wide. What is its perimeter in metres?',2*(a+b)),[a*b,a+b,2*a+b]);
+  if(k===3){let width=napN(2,6),len=width+napN(2,6);return napMC(napQ('A rectangle has an area of '+(width*len)+' m² and a width of '+width+' m. What is its perimeter in metres?',2*(width+len)),[width*len,width+len,len,2*width+len])}
+  let w=napN(8,12),l=w+napN(3,7);return napQ('A rectangular garden is '+l+' m by '+w+' m. A path covering '+(a*b)+' m² is inside it. How many square metres of garden are not covered by the path?',l*w-a*b);
+ }
+ case 'Volume':{
+  if(k===1)return napMC(napQ('There are '+a+' small cubes in each layer of a model, and '+b+' identical layers. How many cubes altogether?',a*b),[a+b,a*b+a,a*b-b]);
+  if(k===2){let u=napN(1,4),v=napN(1,4),w=napN(1,4),z=napN(1,4);return napQ('This top view shows four stacks of cubes. The number in each square is the height of that stack. How many cubes are in the model altogether?'+napTable(['','Left','Right'],[['Front',u,v],['Back',w,z]]),u+v+w+z)}
+  if(k===3)return napQ('A box is '+a+' cubes long, '+b+' cubes wide and '+c+' cubes high. How many unit cubes fill it?',a*b*c);
+  let cap=napN(2,4)*1000,glass=napP([200,250,300]);return napQ('A jug contains '+cap/1000+' L of water. How many completely full '+glass+' mL cups can be poured?',Math.floor(cap/glass));
+ }
+ case 'Coordinates':{
+  let r=napN(1,3),col=napN(1,3),grid=napGrid(5,5,{[r+':'+col]:'★'}),ref=(rr,cc)=>String.fromCharCode(65+cc)+(rr+1);
+  if(k===1)return napChoice('Which grid reference contains the star? Read the letter first.'+grid,ref(r,col),[ref(r-1,col),ref(r,col-1),ref(r+1,col)]);
+  if(k===2)return napChoice('Start at the star. Move one square right and one square down. Which grid reference is the destination?'+grid,ref(r+1,col+1),[ref(r-1,col+1),ref(r+1,col-1),ref(r,col+1)]);
+  if(k===3){let rr=napN(0,2),cc=napN(0,2);return napChoice('A robot starts at '+ref(rr,cc)+'. It moves 2 squares right, 1 down, then 1 right. Where is it now?'+napGrid(5,6,{[rr+':'+cc]:'R'}),ref(rr+1,cc+3),[ref(rr+2,cc+2),ref(rr+1,cc+2),ref(rr,cc+3)])}
+  let rr=napN(1,3),cc=napN(1,3);return napChoice('The robot starts at '+ref(rr,cc)+', moves 1 square left, then 2 squares up or down to stay inside the grid. If it ends in row '+(rr>=2?rr-1:rr+3)+', which square is it in?'+napGrid(5,5,{[rr+':'+cc]:'R'}),ref(rr>=2?rr-2:rr+2,cc-1),[ref(rr,cc-1),ref(rr>=2?rr-2:rr+2,cc),ref(rr,cc+1)]);
+ }
+ case 'Angles':{
+  let deg=napN(2,8)*10;
+  if(k===1)return napChoice('An angle measures '+deg+'°. What type of angle is it?','acute',['right','obtuse','straight']);
+  if(k===2){let v=napP([[90,'a quarter'],[180,'a half'],[270,'three quarters of a']]);return napMC(napQ('A robot makes '+v[1]+' turn clockwise. How many degrees does it turn?',v[0]),[45,...[90,180,270].filter(n=>n!==v[0])])}
+  if(k===3)return napQ('Two angles form a straight line. One angle is '+(90+deg)+'°. What is the other angle in degrees?',90-deg);
+  let v=napP([90,180,270]);return napMC(napQ('A compass needle starts facing north. It turns '+v+'° clockwise, then 90° anticlockwise. How many degrees clockwise from north does it now point?',(v+270)%360),[v,(v+90)%360,360-v,45]);
+ }
+ case 'Shape & symmetry':{
+  const shapes=[['square',4],['rectangle that is not a square',2],['equilateral triangle',3],['regular pentagon',5],['regular hexagon',6]],s=napP(shapes);
+  if(k===1){let v=napP([['cube',6],['triangular prism',5],['square pyramid',5]]);return napMC(napQ('How many faces does a '+v[0]+' have?',v[1]),[v[1]+1,v[1]+2,v[1]-1])}
+  if(k===2)return napMC(napQ('How many lines of symmetry does a '+s[0]+' have?',s[1]),[s[1]-1,s[1]+1,s[1]+2]);
+  if(k===3){let n=napP([5,6,8]);return napChoice('All sides and angles of a '+n+'-sided shape are equal. Which is its name?',({5:'regular pentagon',6:'regular hexagon',8:'regular octagon'})[n],['triangle','rectangle','regular heptagon'])}
+  let side=napN(3,9);return napChoice('Which description must be true for a square with side length '+side+' cm?','Four equal sides and four right angles',['Exactly two equal sides','Four equal sides and no right angles','Only one line of symmetry']);
+ }
+ case 'Probability':{
+  let red=napN(5,9),blue=napN(2,4),green=napN(1,blue-1),total=red+blue+green;
+  if(k===1)return napChoice('A bag has '+red+' red, '+blue+' blue and '+green+' green counters. Which color is most likely to be drawn?','Red',['Blue','Green','All equally likely']);
+  if(k===2)return napMC(napFrac('A fair spinner has '+total+' equal sections, '+blue+' colored blue. What is the chance of blue?',blue,total),[red+'/'+total,green+'/'+total,(total-blue)+'/'+total,'1/'+total]);
+  if(k===3)return napChoice('A bag has '+red+' red and '+blue+' blue balls. One ball is chosen without looking. Which event is impossible?','Choosing a yellow ball',['Choosing a red ball','Choosing a blue ball','Choosing either red or blue']);
+  return napQ('A bag starts with '+red+' red and '+blue+' blue counters. How many blue counters must be added so that red and blue are equally likely?',red-blue);
+ }
+ case 'Data & logic':{
+  let vals=[a+7,b+2,c+14,d+21],labels=['Mon','Tue','Wed','Thu'],chart=napBars(labels,vals,5);
+  if(k===1)return napChoice('The graph shows library visitors. On which day were there most visitors?'+chart,labels[vals.indexOf(Math.max(...vals))],labels.filter(l=>l!==labels[vals.indexOf(Math.max(...vals))]));
+  if(k===2)return napMC(napQ('How many more visitors came on Thursday than Tuesday?'+chart,vals[3]-vals[1]),[vals[3]+vals[1],vals[3],vals[1],vals[3]-vals[0]]);
+  if(k===3){if(rand(0,1)){let counts=[a,b,c],each=napP([2,3,5]);return napQ('Each ● represents '+each+' visitors. How many visitors came on Monday, Tuesday and Wednesday altogether?'+napTable(['Day','Visitors'],['Mon','Tue','Wed'].map((day,i)=>[day,'●'.repeat(counts[i])])),(a+b+c)*each)}return napQ('How many visitors came on Monday, Tuesday and Wednesday combined?'+chart,vals[0]+vals[1]+vals[2])}
+  let total=vals.reduce((s,v)=>s+v,0),fri=napN(8,20);return napQ('The graph shows four days of sales. The five-day total was '+(total+fri)+'. How many sales were made on Friday?'+chart,fri);
+ }
+ case 'Two-way Tables':{
+  let m=napN(6,14),p=napN(3,9),q=napN(4,11),r=napN(7,15),v=[m,p,q,r],tab=twoWayTable(['Class A','Class B'],['Walk','Bus'],v);
+  if(k===1)return napQ('How many Class A students travel by bus?'+tab,p);
+  if(k===2)return napQ('How many students travel by walking?'+tab,m+q);
+  if(k===3)return napMC(napQ('Find the missing entry in the table.'+twoWayTable(['Class A','Class B'],['Walk','Bus'],v,['1:1']),r),[q+r,p+r,m+r,r+1]);
+  return napQ('What is the difference between the number who travel by bus and the number who walk?'+tab,Math.abs(p+r-m-q));
+ }
+ case 'Boss':{
+  let choice=napP(['tickets','schedule','garden','fraction']);
+  if(k===1)return napMC(napQ('A school buys '+a+' packs of '+b+' pencils and gives away '+c+' pencils. How many are left?',a*b-c),[a*b+c,a+b-c,a*(b-c)]);if(k===2){let adult=napN(8,12),child=napN(4,7);return napQ('A family buys '+a+' child tickets for $'+child+' each and '+b+' adult tickets for $'+adult+' each. What is the total in dollars?',a*child+b*adult)}if(choice==='tickets'){let adult=napN(8,12),child=napN(4,7),fee=napN(2,5),total=a*child+b*adult+fee;return k===3?napQ('A family buys '+a+' child tickets for $'+child+' each, '+b+' adult tickets for $'+adult+' each, and pays a $'+fee+' booking fee. What is the total in dollars?',total):napQ('A family pays $'+total+' including a $'+fee+' booking fee. They bought '+a+' child tickets for $'+child+' each and '+b+' adult tickets. What was the price of one adult ticket in dollars?',adult)}
+  if(choice==='schedule'){let start=napN(7,12)*60+15,change=napN(15,35);return napQ('A school trip starts at '+timeText(start)+'. The bus takes '+(a*10)+' minutes, the visit lasts '+(b*15)+' minutes and the return trip takes '+(a*10)+' minutes. There is also a '+change+' minute lunch break. How many minutes does the trip take altogether?',a*20+b*15+change)}
+  if(choice==='garden')return napQ('A rectangular garden is '+(a+8)+' m by '+(b+6)+' m. A fence has a '+c+' m gate opening. How many metres of fencing are needed?',2*(a+8+b+6)-c);
+  let den=napP([8,10,12]),p=napN(1,3),q=napN(1,3),total=den*a;return napQ('A club has '+total+' badges. '+f(p,den)+' are gold, '+f(q,den)+' are silver and the rest are bronze. How many bronze badges are there?',a*(den-p-q));
+ }
+ default:throw Error('Unknown Y5 topic: '+t.topic);
+ }
+}
+function naplan7Question(t,k=starCount(t)){
+ const a=napN(3,9),b=napN(2,8),c=napN(2,7),d=napN(2,6),n=napN(12,49),x=napN(4,15);
+ switch(t.topic){
+ case 'Integers':{
+  if(k===1)return napMC(napQ('At midnight the temperature is −'+a+'°C. It rises by '+(a+b)+'°C. What is the new temperature?',b),[-b,2*a+b,a+b]);
+  if(k===2)return napQ('A submarine is at −'+(a*10)+' m relative to sea level. It rises '+(b*5)+' m and then descends '+(c*5)+' m. What is its new position (m)?',-a*10+b*5-c*5);
+  if(k===3)return napMC(napQ('Evaluate (−'+a+') × '+b+' − (−'+c+').',-a*b+c),[a*b+c,-a*b-c,a*b-c]);
+  return napQ('A quiz awards '+a+' points for each correct answer and subtracts '+b+' for each incorrect answer. A player attempts '+(x+c)+' questions and scores '+(a*x-b*c)+'. How many answers were correct?',x);
+ }
+ case 'Ratios & rates':{
+  if(k===1){let p=napN(2,5),q=p+napN(1,4);return napMC(napQ('The ratio of red to white paint is '+p+' : '+q+'. If '+p*a+' L of red paint is used, how many litres of white paint are needed?',q*a),[p*a,q*p,a+q])}
+  if(k===2){let p=napN(2,5),q=p+napN(1,4);return napMC(napQ('A prize of $'+((p+q)*a*10)+' is divided in the ratio '+p+' : '+q+'. How many dollars does the person with the larger share receive?',q*a*10),[p*a*10,(p+q)*a*10/2,(p+q)*a*10,p*q*a])}
+  if(k===3){let u=napN(7,12),v=u+napN(1,3);return napChoice('Which pack has the lowest price per 100 g?'+napTable(['Pack','Mass (g)','Price'],[['A',200,napMoney(u*20)],['B',500,napMoney((u+1)*50)],['C',400,napMoney(v*40)],['D',600,napMoney((v+1)*60)]]),'Pack A',['Pack B','Pack C','Pack D'])}
+  let speed=napN(45,75),mins=napP([20,30,40]),newSpeed=speed+napN(15,25);return napQ('A vehicle travels for '+mins+' min at '+speed+' km/h, then for '+(60-mins)+' min at '+newSpeed+' km/h. What is its average speed over the entire hour, in km/h? Round to 2 decimal places if necessary.',+(speed*mins/60+newSpeed*(60-mins)/60).toFixed(2));
+ }
+ case 'Linear equations':case 'Inverse operations':{
+  if(k===1)return napQ('Solve '+a+'x + '+b+' = '+(a*x+b)+'.',x);
+  if(k===2)return napMC(napQ('Solve '+a+'(x − '+b+') = '+(a*x)+'.',x+b),[x,x-b,a*x+b]);
+  if(k===3)return napMC(napQ('Solve '+a+'x + '+b+' = '+(a-1)+'x + '+(x+b)+'.',x),[x+b,x+2*b,(x+b)/a,x-1]);
+  return napQ('Gym A charges a joining fee of $'+(a*10)+' and $'+(b+c)+' per visit. Gym B charges a joining fee of $'+(a*10+x*c)+' and $'+b+' per visit. After how many visits would their total costs be equal?',x);
+ }
+ case 'Percentages':{
+  let p=napP([10,15,20,25,30,40,50]),base=napN(12,49)*20;
+  if(k===1)return napMC(napQ('What is '+p+'% of '+base+'?',p*base/100),[base-p,p,base*(100-p)/100]);
+  if(k===2){let sale=base*(100-p)/100;return napMC(napQ('A $'+base+' jacket is discounted by '+p+'%. What is the sale price in dollars?',sale),[base*p/100,base-p,base*(100+p)/100,base])}
+  if(k===3){let discount=base*p/100,sale=base-discount;return napMC(napQ('A sale price of $'+sale+' is reached after a '+p+'% discount. What was the original price in dollars?',base),[sale*(1+p/100),sale+p,sale*(1-p/100),sale])}
+  let q=napP([10,20,25]);return napQ('A $'+base+' bicycle increases in price by '+p+'%, then the new price is discounted by '+q+'%. What is the final price in dollars?',base*(1+p/100)*(1-q/100));
+ }
+ case 'Fractions':{
+  let den=napP([3,4,5,6,8]),u=napN(1,den-1),v=napN(1,den-1);
+  if(k===1)return napMC(napFrac(f(u,den)+' + '+f(v,2*den)+' = ?',2*u+v,2*den),[(u+v)+'/'+(3*den),(u+v)+'/'+(2*den),(2*u+v)+'/'+den]);
+  if(k===2){let z=napN(2,5);return napFrac('A recipe uses '+f(u,den)+' cup of flour. How much flour is needed for '+f(3,2)+' batches?',3*u,2*den)}
+  if(k===3){let p=napN(2,5),q=p+napN(1,4),num=napN(1,p-1);return napMC(napFrac('A tank is '+f(num,p)+' full. '+f(1,q)+' of the water in the tank is used. What fraction of the entire tank remains?',num*(q-1),p*q),[(num*q-p)+'/'+(p*q),num+'/'+(p*q),num+'/'+p,(q-1)+'/'+q])}
+  let total=den*4*a;return napQ('A school has '+total+' students. '+f(u,den)+' play sport. '+f(3,4)+' of those students play basketball. How many students play basketball?',3*a*u);
+ }
+ case 'Fraction ↔ decimal':{
+  const den=napP([4,5,8,20,25,40]),u=napN(1,den-1),p=u/den;
+  if(k===1)return napMC(napQ('Write '+f(u,den)+' as a percentage.',100*p),[p,p*10,100*(1-p)]);
+  if(k===2){let opts=[p,p+.005,p-.01,p+.01];return napChoice('Which value is greatest when compared as a decimal?',napFmt(opts[3]),[reduceFraction(u,den),napFmt(opts[1]*100)+'%',napFmt(opts[2])])}
+  if(k===3){let v=napP([12.5,37.5,62.5,87.5,17.5,32.5]);return napFrac('Write '+v+'% as a fraction.',Math.round(v*10),1000)}
+  let total=den*a*10;return napQ('A survey of '+total+' people finds '+f(u,den)+' prefer cycling. The rest prefer walking or taking the bus. '+20+'% of the rest take the bus. How many people take the bus?',(total-total*p)*.2);
+ }
+ case 'Decimals':{
+  let p=napN(11,45)/10,q=napN(12,39)/10,r=napN(120,650);
+  if(k===1)return napMC(napQ('Evaluate '+napFmt(p)+' × '+napFmt(q)+'.',p*q),[p+q,p*q*10,p*q/10]);
+  if(k===2){let den=napP([.2,.4,.5,.8]),m=napN(5,24);return napQ('How many '+den+' L bottles can be filled from '+napFmt(den*m)+' L of juice?',m)}
+  if(k===3){let count=napN(3,6),mass=napN(15,45)/10;return napQ('Fruit costs '+napMoney(r)+' per kilogram. What is the cost, in dollars, for '+napFmt(mass)+' kg? Round to the nearest cent.',Math.round(r*mass+1e-8)/100)}
+  let unit=napN(220,450),rebate=napN(40,95),num=napN(3,7);return napQ('A shop charges '+napMoney(unit)+' per item. Buying '+num+' items gives a total discount of '+napMoney(rebate)+'. What is the mean cost per item in dollars, rounded to the nearest cent?',Math.round((unit*num-rebate)/num)/100);
+ }
+ case 'Place value':{
+  let z=napN(12,98),h=napN(1,9);
+  if(k===1)return napMC(napQ('What is '+napFmt(z/100)+' × 1,000?',z*10),[z,z/10,z*100]);
+  if(k===2)return napQ('A number has '+z+' tenths and '+h+' thousandths. Write it as a decimal.',z/10+h/1000);
+  if(k===3){let u=napN(12,99);return napMC(napQ('Evaluate '+napFmt(u/1000)+' ÷ 0.01.',u/10),[u/100,u,u/10000])}
+  let vol=napN(12,49)*1000;return napQ('A factory makes '+vol.toLocaleString('en-US')+' mL of liquid. Each bottle holds '+(a/10)+' L. What is the greatest number of full bottles that can be filled?',Math.floor(vol/(a*100)));
+ }
+ case 'Factors':{
+  let p=napN(3,9),q=p+1,g=napN(2,6);
+  if(k===1){let num=p*q;return napChoice('Which is a factor of both '+p*g+' and '+q*g+'?',String(g),[g+1,p*g+1,q*g+1].filter(v=>v!==g).concat([p*g+q*g]))}
+  if(k===2)return napQ('Two alarm bells ring every '+p+' and '+q+' minutes. They ring together now. After how many minutes will they next ring together?',p*q);
+  if(k===3)return napQ('A teacher has '+p*g+' pencils and '+q*g+' pens. They want the maximum number of identical packs with no items left over. How many packs can be made?',g);
+  let prime=napP([5,7,11,13]),m=2*3*prime;return napChoice('Which is the prime factorisation of '+m+'?','2 × 3 × '+prime,['6 × '+prime,'2 × '+(3*prime),'3 × '+(2*prime)]);
+ }
+ case 'Patterns & algebra':{
+  let slope=napN(2,9),offset=napN(1,8),term=napN(10,20);
+  if(k===1)return napChoice('The table shows a linear pattern. Which rule gives the output y from input x?'+napTable(['x','y'],[[1,slope+offset],[2,slope*2+offset],[3,slope*3+offset]]),slope+'x + '+offset,[slope+'x − '+offset,'x + '+(slope+offset),slope+'x']); 
+  if(k===2)return napQ('A pattern is defined by T = '+slope+'n + '+offset+'. What is term '+term+'?',slope*term+offset);
+  if(k===3)return napQ('A pattern begins '+[slope+offset,2*slope+offset,3*slope+offset,4*slope+offset].join(', ')+'. Which term number equals '+(slope*term+offset)+'?',term);
+  let b2=napN(2,7),s2=slope+napN(1,4),intercept=offset+(s2-slope)*term;return napQ('Pattern A has rule A = '+slope+'n + '+intercept+'. Pattern B has rule B = '+s2+'n + '+offset+'. At which positive term number are they equal?',term);
+ }
+ case 'Mixed operations':{
+  if(k===1)return napMC(napQ('Evaluate '+a+' + '+b+' × '+c+'.',a+b*c),[(a+b)*c,a*b+c,a+b+c]);
+  if(k===2)return napQ('Evaluate '+a+'² − '+b+' × '+c+'.',a*a-b*c);
+  if(k===3){let v=napN(2,5);return napQ('Evaluate ('+a+' + '+b+') × '+c+' − '+v+'².',(a+b)*c-v*v)}
+  let unit=napN(4,9);return napChoice('A taxi charges a fixed fee of $'+a+', $'+b+' per km and a $'+c+' discount. Which expression gives the cost for d kilometres?',a+' + '+b+'d − '+c,[a+' + '+b+'d + '+c,a+' − '+b+'d − '+c,'('+a+' + '+b+')d − '+c]);
+ }
+ case 'Rounding':{
+  let v=napN(12345,98765)/1000;
+  if(k===1)return napMC(napQ('Round '+napFmt(v)+' to one decimal place.',Math.round(v*10+1e-9)/10),[Math.floor(v*10)/10,Math.ceil(v*10)/10,Math.round(v),Math.round(v*100+1e-9)/100,Math.round(v*10+1e-9)/10+.2]);
+  if(k===2){let p=napN(13,99)/10;return napChoice('A length is '+napFmt(p)+' m rounded to the nearest tenth. Which measurement could be the actual length?',napFmt(p+.04)+' m',[napFmt(p-.06)+' m',napFmt(p+.06)+' m',napFmt(p-.11)+' m'])}
+  if(k===3){let unit=napN(123,489)/100;return napQ('Estimate '+napFmt(unit)+' × '+(a*10+b)+' by rounding each factor to the nearest whole number and nearest 10 respectively.',Math.round(unit)*Math.round((a*10+b)/10)*10)}
+  let p=napN(12,49)*10+1;return napQ('A price rounds to $'+p+' to the nearest dollar. What is the greatest possible original price, in dollars, if prices are given to the nearest cent?',p+.49);
+ }
+ case 'Coordinates':{
+  let xx=napP([-1,1])*a,yy=napP([-1,1])*b;
+  if(k===1){let q=xx>0?(yy>0?'I':'IV'):(yy>0?'II':'III');return napChoice('In which quadrant is the point ('+xx+', '+yy+')?',q,['I','II','III','IV'].filter(v=>v!==q))}
+  if(k===2)return napMC(mkCoord('Reflect ('+xx+', '+yy+') in the y-axis. What are the new coordinates?',-xx,yy),[[xx,-yy],[-xx,-yy],[xx,yy]]);
+  if(k===3)return mkCoord('Translate point ('+xx+', '+yy+') by '+c+' units left and '+d+' units up.',xx-c,yy+d);
+  return mkCoord('Point P is ('+xx+', '+yy+'). Reflect it in the x-axis, then translate it '+c+' units right and '+d+' units down. Find its final coordinates.',xx+c,-yy-d);
+ }
+ case 'Angles':{
+  let u=napN(3,7)*10,v=napN(3,7)*10;
+  if(k===1)return napMC(napQ('Two angles on a straight line add to 180°. One is '+(90+u)+'°. What is the other?',90-u),[180-u,u,90+u]);
+  if(k===2)return napQ('Two angles of a triangle measure '+u+'° and '+v+'°. Find the exterior angle adjacent to the third interior angle.',u+v);
+  if(k===3){let base=napN(35,75);return napMC(napQ('An isosceles triangle has equal base angles of '+base+'°. Find the vertex angle.',180-2*base),[180-base,base,90-base,2*base])}
+  let y=napN(25,40);return napQ('The angles of a triangle are x°, (x + '+(180-3*y-10)+')° and (x + 10)°. Find x.',y);
+ }
+ case 'Shape & symmetry':{
+  if(k===1){let n=napP([5,6,8,9,10]);return napMC(napQ('What is the order of rotational symmetry of a regular polygon with '+n+' sides?',n),[n-1,n+1,2*n])}
+  if(k===2)return napChoice('A shape is translated '+a+' units right and '+b+' units down. Which property changes?','Its position',['Its area','Its side lengths','Its interior angles']);
+  if(k===3){let s=napP([2,3,4]);return napMC(napQ('A triangle is enlarged by scale factor '+s+'. What is the ratio of the new area to the original area, expressed as a multiplier?',s*s),[s,2*s,s*s*s])}
+  let l=napN(3,9),w=napN(2,7),s=napN(2,4);return napQ('A rectangle '+l+' cm by '+w+' cm is enlarged by scale factor '+s+'. By how many square centimetres does its area increase?',l*w*(s*s-1));
+ }
+ case 'Area & perimeter':{
+  let w=napN(4,8),l=w+napN(3,7),cutW=napN(1,w-1),cutL=napN(1,l-1);
+  if(k===1)return napMC(napQ('A triangle has base '+(2*a)+' cm and perpendicular height '+b+' cm. Find its area (cm²).',a*b),[2*a*b,2*a+b,a+b]);
+  if(k===2)return napMC(napQ('An L-shaped garden is made by removing a '+cutL+' m by '+cutW+' m rectangle from one corner of a '+l+' m by '+w+' m rectangle. What is the remaining area in m²?',l*w-cutL*cutW),[l*w,cutL*cutW,l*w+cutL*cutW,2*(l+w)]);
+  if(k===3)return napQ('A rectangular floor is '+l+' m by '+w+' m. Square tiles have side length 50 cm. How many tiles cover the floor with no gaps or overlaps?',l*w*4);
+  let path=napN(1,2);return napQ('A rectangular garden measures '+l+' m by '+w+' m. A '+path+' m-wide path surrounds the garden on the outside. What is the area of the path in m²?',(l+2*path)*(w+2*path)-l*w);
+ }
+ case 'Volume':{
+  let l=napN(3,8)*10,w=napN(2,5)*10,h=napN(2,5)*10;
+  if(k===1)return napQ('A rectangular prism has dimensions '+a+' cm × '+b+' cm × '+c+' cm. Find its volume in cubic centimetres.',a*b*c);
+  if(k===2)return napMC(napQ('A rectangular tank is '+l+' cm long, '+w+' cm wide and '+h+' cm high. How many litres does it hold when full? (1 L = 1,000 cm³.)',l*w*h/1000),[l*w*h/100,l*w*h/10000,l*w*h]);
+  if(k===3)return napQ('A tank with base '+l+' cm by '+w+' cm contains '+(l*w*h/1000)+' L of water. What is the depth of the water in centimetres? (1 L = 1,000 cm³.)',h);
+  return napQ('A tank is '+l+' cm by '+w+' cm by '+h+' cm. It is filled to '+f(3,5)+' of its capacity. How many litres of water are in it? (1 L = 1,000 cm³.)',l*w*h*.6/1000);
+ }
+ case 'Measurement & units':{
+  if(k===1)return napMC(napQ('Convert '+napFmt(n/10)+' km to metres.',n*100),[n*10,n*1000,n/100]);
+  if(k===2){let grams=napN(125,875);return napQ('A parcel weighs '+a+' kg and '+grams+' g. A second parcel weighs '+b+' kg. What is their combined mass in kilograms?',a+b+grams/1000)}
+  if(k===3){let p=napN(2,5)*100;return napQ('A map has scale 1 : '+(p*1000).toLocaleString('en-US')+'. Two locations are '+a+' cm apart on the map. What is the actual distance in kilometres?',a*p/100)}
+  let minutes=napN(5,12),sec=napP([2,3,4,5,6]),rate=napN(4,9)*10;return napQ('A machine dispenses '+rate+' mL every '+sec+' seconds. How many litres does it dispense in '+minutes+' minutes?',rate*minutes*60/sec/1000);
+ }
+ case 'Time':{
+  let st=napN(8,18)*60+napN(10,40),p=napN(30,90),q=napN(15,45);
+  if(k===1)return napQ('A train departs at '+timeText(st)+' and arrives at '+timeText(st+p)+'. How many minutes is the journey?',p);
+  if(k===2)return napTime('A flight departs at '+timeText(22*60+a*5)+' and lasts '+(120+p)+' minutes. What is the arrival time on the following day?',22*60+a*5+120+p);
+  if(k===3){let t1=st+p,t2=t1+q,t3=t2+55;return napQ('A passenger boards at '+timeText(st)+', arrives at the transfer station at '+timeText(t1)+', waits until '+timeText(t2)+' and arrives at the destination at '+timeText(t3)+'. What percentage of the total journey was waiting? Round to the nearest whole percent.',Math.round(q/(p+q+55)*100))}
+  let speed=napN(40,75),dist=napN(2,5)*speed;return napQ('A bus travels '+dist+' km at '+speed+' km/h and stops for '+p+' minutes during the trip. What is the total travel time in minutes?',dist/speed*60+p);
+ }
+ case 'Probability':{
+  let red=napN(6,12),blue=napN(3,5),green=napN(1,3),total=red+blue+green;
+  if(k===1)return napMC(napFrac('A bag has '+red+' red, '+blue+' blue and '+green+' green counters. What is the probability of drawing a counter that is not red?',blue+green,total),[red+'/'+total,blue+'/'+total,green+'/'+total]);
+  if(k===2)return napMC(napQ('A fair spinner has '+total+' equal sections; '+blue+' are blue. In '+total*a+' spins, how many blue results would you expect?',blue*a),[total*a,red*a,(total-blue)*a,blue+total*a]);
+  if(k===3)return napFrac('A bag contains '+red+' red and '+blue+' blue counters. One red counter is removed and not replaced. What is the probability of now drawing a red counter?',red-1,red+blue-1);
+  let count=napN(3,7)*20,success=napN(3,7)*2;return napQ('A coin is tossed '+count+' times and lands heads '+(count/2+success)+' times. By how many percentage points is the experimental percentage of heads above the theoretical 50%? Round to the nearest whole percentage point.',Math.round(100*success/count));
+ }
+ case 'Data & logic':{
+  let vals=[a+5,a+7,a+9,a+11,a+13],labels=['Mon','Tue','Wed','Thu','Fri'],chart=napBars(labels,shuffle(vals),5);
+  if(k===1)return napQ('What is the mean daily value shown in the graph?'+chart,a+9);
+  if(k===2){let vs=shuffle([a,a+1,a+2,a+2,a+3,a+4,a+5]);return napMC(napQ('Each dot represents one student. Find the median of the values in the dot plot.'+napDots(vs),a+2),[a+1,a+3,a+4,a+5])}
+  if(k===3){let total=vals.reduce((s,v)=>s+v,0),mean=napN(Math.ceil((total+10)/6),Math.ceil((total+10)/6)+3),last=6*mean-total;return napQ('The mean over six days is '+mean+'. The graph shows the first five days. What was the sixth day’s value?'+chart,last)}
+  let mean=napN(12,25),newVal=mean+6;return napQ('The mean of '+a+' measurements is '+mean+'. After adding one more measurement, the mean becomes '+(mean+1)+'. What is the added measurement?',mean+a+1);
+ }
+ case 'Two-way Tables':{
+  let m=napN(8,16),p=napN(3,7),q=napN(4,9),r=napN(8,15),v=[m,p,q,r],tab=twoWayTable(['Year 7','Year 8'],['Bike','Bus'],v);
+  if(k===1)return napMC(napFrac('A student is selected at random. What is the probability that they travel by bike?'+tab,m+q,m+p+q+r),[m+'/'+(m+p+q+r),q+'/'+(m+p+q+r),(p+r)+'/'+(m+p+q+r),m+'/'+(m+p)]);
+  if(k===2)return napMC(napFrac('A student is selected from Year 7 only. What is the probability that they travel by bus?'+tab,p,m+p),[p+'/'+(m+p+q+r),(p+r)+'/'+(m+p+q+r),m+'/'+(m+p),r+'/'+(q+r)]);
+  if(k===3)return napQ('Find the missing count of Year 7 students who travel by bike.'+twoWayTable(['Year 7','Year 8'],['Bike','Bus'],v,['0:0','1:2','2:1']),m);
+  return napQ('What percentage of Year 8 students travel by bike? Round to the nearest whole percent.'+tab,Math.round(q/(q+r)*100));
+ }
+ case 'Boss':{
+  const choice=napP(['ratio','price','area','equation']);
+  if(k===1){let p=napN(2,5),q=p+napN(1,4),total=(p+q)*a*10;return napQ('A team receives $'+total+' to split between equipment and travel in the ratio '+p+' : '+q+'. How many dollars are allocated to travel?',q*a*10)}if(k===2){let price=napN(5,20)*10;return napQ('A $'+price+' item is discounted by 15%. What is the sale price in dollars?',price*.85)}if(choice==='ratio'){let p=napN(2,5),q=p+napN(1,4),total=(p+q)*a*10;return napQ('A team receives $'+total+' to split between equipment and travel in the ratio '+p+' : '+q+'. '+20+'% of the travel allocation is spent on fuel. How many dollars are left in the travel allocation?',q*a*8)}
+  if(choice==='price'){let p=napP([15,20,25,30]),q=napP([10,20,25]),base=napN(12,40)*20;return napQ('A $'+base+' item is discounted by '+p+'%, then a further '+q+'% is taken off the reduced price. Find the final price in dollars.',base*(100-p)*(100-q)/10000)}
+  if(choice==='area'){let l=a+8,w=b+5,p=napN(1,2);return napQ('A rectangle '+l+' m by '+w+' m has a '+p+' m-wide path added around its outside. The path costs $'+(c*10)+' per square metre. What is the total cost of the path?',((l+2*p)*(w+2*p)-l*w)*c*10)}
+  return napQ('Two plans have costs in dollars A = '+a+'x + '+(b+c*x)+' and B = '+(a+c)+'x + '+b+'. At what value of x are the costs equal?',x);
+ }
+ default:throw Error('Unknown Y7 topic: '+t.topic);
+ }
+}
+
 function makeLayout(difficulty='standard',grade=null){
- const profile=difficultyProfiles[difficulty]||difficultyProfiles.standard;
+ const profiles=grade===null?difficultyProfiles:naplanDifficultyProfiles;
+ const profile=profiles[difficulty]||profiles.standard;
  const movable=positions.map((_,i)=>i).filter(i=>i!==start&&i!==goal&&i!==camp),mathSlots=positions.map((_,i)=>i).filter(i=>i!==start&&i!==goal);
  const roles=[...(profile.normal.map(level=>({type:'normal',level}))),
  {type:'key',level:profile.key,name:'Key Citadel',icon:'🗝'},{type:'key',level:profile.key,name:'Royal Vault',icon:'🗝'},
@@ -129,8 +490,8 @@ function makeLayout(difficulty='standard',grade=null){
   roleById={};shuffle(roles).forEach((role,i)=>roleById[movable[i]]=role);
   const keyIds=movable.filter(i=>roleById[i].type==='key');
   if(!keyIds.some(i=>layoutDistance(start,i)<=2)||layoutDistance(keyIds[0],keyIds[1])<2||!movable.some(i=>layoutDistance(start,i)===1&&roleById[i].level===Math.min(...profile.normal)))continue;
-  const availableTopics=grade===null?topicPool.filter(t=>!['Place value','Measurement & units'].includes(t[0])):grade===5?topicPool.filter(t=>t[0]!=='Fraction algebra'):topicPool;
-  const topicById={},tableTopic=topicPool.find(t=>t[0]==='Two-way Tables'),required=[tableTopic,...(grade===7?year7Topics:[])],chosen=shuffle([...required,...shuffle(availableTopics.filter(t=>t!==tableTopic)).slice(0,mathSlots.length-required.length)]);chosen.forEach((t,i)=>topicById[mathSlots[i]]=t);
+  const availableTopics=grade===null?topicPool.filter(t=>!['Place value','Measurement & units'].includes(t[0])):grade===5?napY5Topics:napY7Topics;
+  const topicById={},required=availableTopics.filter(t=>['Two-way Tables',...(grade===null?[]:['Shape & symmetry','Data & logic','Area & perimeter','Fractions']),...(grade===7?['Integers','Ratios & rates','Linear equations','Percentages']:[])].includes(t[0])),chosen=shuffle([...required,...shuffle(availableTopics.filter(t=>!required.includes(t))).slice(0,mathSlots.length-required.length)]);chosen.forEach((t,i)=>topicById[mathSlots[i]]=t);
   candidate=positions.map(([q,r],id)=>{
    if(id===start)return{id,q,r,type:'start',topic:'Welcome',short:'Start',name:'Start',level:2,icon:'🏁'};
    if(id===goal)return{id,q,r,type:'goal',topic:'Boss',short:'Goal Fortress',name:'Goal Fortress',level:profile.boss,icon:'👑'};
@@ -199,9 +560,10 @@ function confirmTarget(){if(!S||S.phase!=='choose'||selected===null||targetReaso
  pending.questions.push(question(t,S.turn));if(S.turn==='g'){pending.questions.push(question(t,'g'));S.phase='ready'}else{S.phase='question';pending.shownAt=Date.now()}render()}
 function startTimed(){if(S.phase!=='ready')return;pending.shownAt=Date.now();deadline=pending.shownAt+S.seconds*1000;S.phase='question';clearInterval(timer);timer=setInterval(updateTimer,100);render()}
 function updateTimer(){if(!S||S.phase!=='question'||S.turn!=='g')return;let ms=deadline-Date.now(),el=$('timer');if(el){el.textContent=Math.max(0,Math.ceil(ms/1000))+' s';el.classList.toggle('urgent',ms<6500)}if(ms<=0){clearInterval(timer);resolveFailure('Time is up!',null)}}
-function parseAnswer(s,kind){s=s.trim().replace(/−/g,'-');if(kind==='coordinate'){let m=s.match(/^\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?$/);return m?[+m[1],+m[2]]:NaN}s=s.replace(/,/g,'');if(kind==='time'){let m=s.match(/^(\d{1,2}):(\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return NaN;return +m[1]*60+ +m[2]}let p=s.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(p)return +p[2]===0?NaN:+p[1]/+p[2];if(!/^-?(?:\d+(?:\.\d*)?|\.\d+)%?$/.test(s))return NaN;return Number(s.replace('%',''))}
-function submitAnswer(){if(S.phase!=='question')return;if(S.turn==='g'&&Date.now()>=deadline){resolveFailure('Time is up!',null);return}let q=pending.questions[pending.index],raw=q.choices?(document.querySelector('input[name=choice]:checked')?q.choices[+document.querySelector('input[name=choice]:checked').value]:null):$('answer').value;if(raw===null)return;let v=parseAnswer(raw,q.kind);if(q.kind==='coordinate'?!Array.isArray(v):!Number.isFinite(v)){ $('answer').setCustomValidity('Please enter a valid '+(q.kind==='time'?'24-hour time':q.kind==='coordinate'?'ordered pair (x, y)':'number or fraction')+'.');$('answer').reportValidity();$('answer').oninput=()=> $('answer').setCustomValidity('');return}
-if(q.kind==='coordinate'?(v[0]!==q.ans[0]||v[1]!==q.ans[1]):Math.abs(v-q.ans)>1e-7){recordAttempt('Incorrect',raw);resolveFailure('Not quite — the challenge was unsuccessful.',q);return}recordAttempt('Correct',raw);log(playerName(S.turn)+' answered correctly at '+tiles[pending.id].name+'.');if(S.turn==='g'&&pending.index===0){pending.index=1;pending.shownAt=Date.now();renderAction();return}resolveSuccess()}
+function parseAnswer(s,kind){s=String(s).trim();if(kind==='choice')return s;s=s.replace(/−/g,'-');if(kind==='coordinate'){let m=s.match(/^\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?$/);return m?[+m[1],+m[2]]:NaN}s=s.replace(/,/g,'');if(kind==='time'){let m=s.match(/^(\d{1,2}):(\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return NaN;return +m[1]*60+ +m[2]}let p=s.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(p)return +p[2]===0?NaN:+p[1]/+p[2];if(!/^-?(?:\d+(?:\.\d*)?|\.\d+)%?$/.test(s))return NaN;return Number(s.replace('%',''))}
+function answerMatches(v,correct,kind){return kind==='choice'?v===correct:kind==='coordinate'?Array.isArray(v)&&Array.isArray(correct)&&v[0]===correct[0]&&v[1]===correct[1]:Number.isFinite(v)&&Number.isFinite(correct)&&Math.abs(v-correct)<=1e-7}
+function submitAnswer(){if(S.phase!=='question')return;if(S.turn==='g'&&Date.now()>=deadline){resolveFailure('Time is up!',null);return}let q=pending.questions[pending.index],raw=q.choices?(document.querySelector('input[name=choice]:checked')?q.choices[+document.querySelector('input[name=choice]:checked').value]:null):$('answer').value;if(raw===null)return;let v=parseAnswer(raw,q.kind);if(q.kind==='choice'?typeof v!=='string':q.kind==='coordinate'?!Array.isArray(v):!Number.isFinite(v)){ $('answer').setCustomValidity('Please enter a valid '+(q.kind==='time'?'24-hour time':q.kind==='coordinate'?'ordered pair (x, y)':'number or fraction')+'.');$('answer').reportValidity();$('answer').oninput=()=> $('answer').setCustomValidity('');return}
+if(!answerMatches(v,q.ans,q.kind)){recordAttempt('Incorrect',raw);resolveFailure('Not quite — the challenge was unsuccessful.',q);return}recordAttempt('Correct',raw);log(playerName(S.turn)+' answered correctly at '+tiles[pending.id].name+'.');if(S.turn==='g'&&pending.index===0){pending.index=1;pending.shownAt=Date.now();renderAction();return}resolveSuccess()}
 function resolveFailure(msg,q){clearInterval(timer);if(!q)recordAttempt('Timed out',$('answer')?.value||'');S.phase='result';result={ok:false,heading:'Challenge failed',message:msg,answer:q?q.display:null,retry:S.turn==='e'&&S.shield>0};log(playerName(S.turn)+' did not capture '+tiles[pending.id].name+'.');render()}
 function shieldRetry(){if(S.phase!=='result'||!result.retry||S.shield<1)return;S.shield--;pending.questions=[question(tiles[pending.id],'e')];pending.index=0;pending.retryCount=(pending.retryCount||0)+1;pending.shownAt=Date.now();result=null;S.phase='question';log(explorerName()+' used a Shield to retry a challenge.');render()}
 function retreat(who,capture){let other=who==='e'?'g':'e',owned=tiles.filter(t=>S.owner[t.id]===who&&t.id!==capture&&t.id!==S.pos[other]);let fallback=tiles.filter(t=>t.id!==capture&&t.id!==S.pos[other]&&(who!=='g'||t.id!==start));let candidates=owned.length?owned:fallback;let dest=candidates.sort((a,b)=>dist(capture,a.id)-dist(capture,b.id)||a.id-b.id)[0];S.pos[who]=dest.id;if(!owned.length)S.owner[dest.id]=who;log(playerName(who)+' retreated to '+dest.name+'.')}
@@ -238,7 +600,7 @@ function buildReport(){
   return '<section><h2>'+esc(name)+' · '+(role==='e'?'Explorer':'Guardian')+'</h2><div class="stats"><div><small>Questions</small><b>'+stats.total+'</b></div><div><small>Correct</small><b>'+stats.correct+'</b></div><div><small>Incorrect</small><b>'+stats.incorrect+'</b></div><div><small>Timed out</small><b>'+stats.timedOut+'</b></div><div><small>Accuracy</small><b>'+(stats.accuracy===null?'—':stats.accuracy+'%')+'</b></div></div>'+(topicRows?'<h3>Performance by topic</h3><table class="summary"><thead><tr><th>Topic</th><th>Questions</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody>'+topicRows+'</tbody></table><h3>Question-by-question review</h3>'+cards:'<p>No math questions were answered by this player.</p>')+'</section>'
  }).join('');
  const modeLabels={both:'Dice + timed questions',dice:'Dice + coin flip (no questions)'};
- return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Math Conquest Learning Report</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;color:#172b3b;background:#eef3f8}main{max-width:900px;padding:32px 20px;margin:auto}header{background:#183b53;color:#fff;padding:24px;border-radius:14px}h1{margin:0;font-size:28px}header p{margin:8px 0 0;color:#e1edf5}h2{margin:6px 0 12px;color:#184b67}h3{font-size:17px;margin:24px 0 10px}section{border:1px solid #ced9e1;border-radius:14px;margin-top:22px;padding:20px;background:#fff}.stats,.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px}.stats div,.answers div{padding:9px;border-radius:8px;background:#edf3f7;overflow-wrap:anywhere}.stats b,.answers b{display:block;font-size:17px;margin-top:2px}small{color:#536a7a;font-size:12px}.attempt{border:1px solid #d6e0e5;border-radius:11px;padding:14px;margin:12px 0;break-inside:avoid}.attempt-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.status{font-weight:700;padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap}.correct{color:#12573c;background:#d6f3e4}.incorrect{color:#8e2534;background:#fce1e7}.timeout{color:#795211;background:#ffedc7}.meta{font-size:13px;color:#536a7a;margin-top:4px}.question{margin:12px 0;font-size:17px}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.1;margin:0 3px}.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 2px}.frac span:last-child{padding:2px 3px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{padding:8px;border:1px solid #bacad4;text-align:center}th{background:#e7eff4}.summary th:first-child{text-align:left}.two-way-table .total{background:#eaf2f8;font-weight:bold}.two-way-table .missing{background:#ffe9b3;color:#7d4f08;font-weight:bold}@media print{body{background:white}main{padding:0}header{background:#fff;color:#183b53;border:1px solid #aaa}header p{color:#183b53}section{border:0;padding:0}.attempt{break-inside:avoid}.stats div,.answers div{border:1px solid #ddd}}</style></head><body><main><header><h1>Math Conquest · Learning Report</h1><p><strong>Explorer:</strong> '+esc(explorerName())+' · <strong>Winner:</strong> '+esc(playerName(S.winner))+'</p><p>'+esc(S.finishedAt?.toLocaleString()||'')+' · Round '+S.round+' / '+S.limit+' · '+esc(curriculumName())+' · '+esc(difficultyProfiles[S.difficulty].name)+' · Guardian difficulty: '+esc(guardianName())+' · '+esc(modeLabels[S.mode])+' · Guardian limit: '+S.seconds+' s</p><p>Territories discovered: '+S.visited.size+' / 6 · Guardian Key: '+(S.key?'Acquired':'Not acquired')+'</p></header>'+byRole+'</main></body></html>'
+ return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Math Conquest Learning Report</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;color:#172b3b;background:#eef3f8}main{max-width:900px;padding:32px 20px;margin:auto}header{background:#183b53;color:#fff;padding:24px;border-radius:14px}h1{margin:0;font-size:28px}header p{margin:8px 0 0;color:#e1edf5}h2{margin:6px 0 12px;color:#184b67}h3{font-size:17px;margin:24px 0 10px}section{border:1px solid #ced9e1;border-radius:14px;margin-top:22px;padding:20px;background:#fff}.stats,.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px}.stats div,.answers div{padding:9px;border-radius:8px;background:#edf3f7;overflow-wrap:anywhere}.stats b,.answers b{display:block;font-size:17px;margin-top:2px}small{color:#536a7a;font-size:12px}.attempt{border:1px solid #d6e0e5;border-radius:11px;padding:14px;margin:12px 0;break-inside:avoid}.attempt-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.status{font-weight:700;padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap}.correct{color:#12573c;background:#d6f3e4}.incorrect{color:#8e2534;background:#fce1e7}.timeout{color:#795211;background:#ffedc7}.meta{font-size:13px;color:#536a7a;margin-top:4px}.question{margin:12px 0;font-size:17px}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.1;margin:0 3px}.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 2px}.frac span:last-child{padding:2px 3px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{padding:8px;border:1px solid #bacad4;text-align:center}th{background:#e7eff4}.summary th:first-child{text-align:left}.two-way-table .total{background:#eaf2f8;font-weight:bold}.two-way-table .missing{background:#ffe9b3;color:#7d4f08;font-weight:bold}@media print{body{background:white}main{padding:0}header{background:#fff;color:#183b53;border:1px solid #aaa}header p{color:#183b53}section{border:0;padding:0}.attempt{break-inside:avoid}.stats div,.answers div{border:1px solid #ddd}}.nap-chart{margin:12px 0;padding:10px;border:1px solid #66859e;border-radius:8px;font-size:13px}.nap-chart-scale{display:flex;justify-content:space-between;margin:0 2.5em 3px 4.5em;opacity:.8}.nap-bar-row{display:grid;grid-template-columns:4.2em 1fr 2.5em;align-items:center;gap:5px;margin:5px 0}.nap-bar-track{height:15px;background:#708ca22b;border-left:1px solid #7792a3}.nap-bar{height:100%;background:#53a6be;border-radius:0 3px 3px 0;min-width:2px}.nap-grid td,.nap-grid th{text-align:center!important;padding:7px!important}.nap-grid td{font-size:15px}.nap-grid{max-width:360px}</style></head><body><main><header><h1>Math Conquest · Learning Report</h1><p><strong>Explorer:</strong> '+esc(explorerName())+' · <strong>Winner:</strong> '+esc(playerName(S.winner))+'</p><p>'+esc(S.finishedAt?.toLocaleString()||'')+' · Round '+S.round+' / '+S.limit+' · '+esc(curriculumName())+' · '+esc(difficultyProfiles[S.difficulty].name)+' · Guardian difficulty: '+esc(guardianName())+' · '+esc(modeLabels[S.mode])+' · Guardian limit: '+S.seconds+' s</p><p>Territories discovered: '+S.visited.size+' / 6 · Guardian Key: '+(S.key?'Acquired':'Not acquired')+'</p></header>'+byRole+'</main></body></html>'
 }
 
 const teacherReportEmail='anita20700@gmail.com';
@@ -328,7 +690,7 @@ function twoWayQuestion(level,guardian){
 }
 
 function formatOption(value,kind){
- const text=String(value),m=kind==='fraction'&&text.match(/^(-?\d+)\/(\d+)$/);return m?f(esc(m[1]),esc(m[2])):esc(text);
+ const text=String(value),m=(kind==='fraction'||kind==='choice')&&text.match(/^(-?\d+)\/(\d+)(.*)$/);return m?f(esc(m[1]),esc(m[2]))+esc(m[3]):esc(text);
 }
 function optionReport(choices,kind){return '<div class="option-review">'+choices.map((v,i)=>'<div>'+String.fromCharCode(65+i)+'. '+formatOption(v,kind)+'</div>').join('')+'</div>'}
 function choicesFor(q){
@@ -427,6 +789,7 @@ function basicGuardian(t){
 }
 function guardianQuestion(t){
  const mode=S.guardianDifficulty||'advanced';
+ if(t.topic==='Shape & symmetry'){const k=guardianProfiles[mode].level;return mode==='basic'||mode==='standard'?naplan5Question(t,k):naplan7Question(t,k)}
  if(mode==='basic')return basicGuardian(t);
  if(mode==='standard')return year7Topics.some(topic=>topic[0]===t.topic)?year7Specific(t,1):naplanQuestion({...t,level:3},5);
  if(mode==='intermediate')return year7Specific(t,3)||naplanQuestion({...t,level:4},7);
@@ -434,14 +797,9 @@ function guardianQuestion(t){
 }
 function explorerQuestion(t){
  if(S.grade===null)return generate(t,'e');
- if(S.grade===7){
-  const special=year7Topics.some(topic=>topic[0]===t.topic);
-  if(special)return year7Specific(t);
-  if(rand(1,100)<=60){let q=year7Specific(t);if(q)return q}
- }
- return naplanQuestion(t);
+ return S.grade===5?naplan5Question(t):naplan7Question(t);
 }
-function question(t,who){let key=who+':'+t.id;S.seen[key]||=new Set();let q,i=0;do{q=who==='e'?explorerQuestion(t):guardianQuestion(t);i++}while(S.seen[key].has(q.text)&&i<100);S.seen[key].add(q.text);return who==='e'&&S.grade!==null&&rand(1,100)<=60?choicesFor(q):q}
+function question(t,who){let key=who+':'+t.id;S.seen[key]||=new Set();let q,i=0,signature;do{q=who==='e'?explorerQuestion(t):guardianQuestion(t);signature=who==='e'&&S.grade!==null&&q.choices?q.text+'|'+q.choices.slice().sort().join('|'):q.text;i++}while(S.seen[key].has(signature)&&i<100);S.seen[key].add(signature);return q}
 function generate(t,who){let g=who==='g',l=Math.min(5,t.level+(who==='e'&&S?.grade===7?1:0)),x=rand(3,12),a=rand(2,9),b=rand(2,9),c=rand(2,7),d=rand(2,8),n=rand(2,18),op=pick(['+','−']);let topic=t.topic;if(topic==='Welcome')topic='Decimals';
 if(g){switch(topic){
 case 'Integers':case 'Ratios & rates':case 'Linear equations':return year7Specific(t,4);
