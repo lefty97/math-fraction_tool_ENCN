@@ -61,7 +61,7 @@ const $=id=>document.getElementById(id);
 let lang='en';try{if(localStorage.getItem('mySiteLang')==='zh')lang='zh'}catch{}
 const tr=(en,zh)=>lang==='zh'?zh:en;
 const units=[{id:'d',ms:86400000,en:'days',zh:'天',short:'d'},{id:'h',ms:3600000,en:'hours',zh:'小時',short:'h'},{id:'m',ms:60000,en:'minutes',zh:'分鐘',short:'min'},{id:'s',ms:1000,en:'seconds',zh:'秒',short:'s'}];
-const unit=id=>units.find(u=>u.id===id),name=id=>tr(unit(id).en,unit(id).zh);
+const unit=id=>units.find(u=>u.id===id),name=id=>tr(unit(id).en,unit(id).zh),quantityName=(id,value)=>tr(value===1?unit(id).en.slice(0,-1):unit(id).en,unit(id).zh);
 const pad=n=>String(n).padStart(2,'0');
 const fmt=(n,digits=6)=>Number(n).toLocaleString('en-AU',{maximumFractionDigits:digits});
 const fmtMs=ms=>fmt(ms/1000,3);
@@ -177,7 +177,7 @@ function durationSteps(){
   const u=unit(p.id);
   if(p.id==='s'){steps.push(step(tr('Keep the leftover seconds','保留剩餘的秒數'),fmtMs(p.before)+' s = <span class="answer">'+fmt(p.value,3)+' s</span>',tr('The leftover is already in seconds.','剩餘的時間已經用秒表示。')));continue}
   const factor=u.ms/1000,whole=fmt(p.value,0),remaining=fmtMs(p.remain);
-  steps.push(step(tr('Find the whole '+u.en,'找出完整的'+u.zh),fmtMs(p.before)+' ÷ '+fmt(factor)+' = '+whole+' '+tr('remainder','餘')+' '+remaining+' s',tr('Take '+whole+' full '+u.en+' ('+fmtMs(p.value*u.ms)+' s). Carry the remaining '+remaining+' s to the next unit.','取出 '+whole+' '+u.zh+'（'+fmtMs(p.value*u.ms)+' 秒），將剩下的 '+remaining+' 秒繼續轉換。'),splitVisual(p.before,p.value*p.ms,p.remain)))
+  steps.push(step(tr('Find the whole '+u.en,'找出完整的'+u.zh),fmtMs(p.before)+' ÷ '+fmt(factor)+' = '+whole+' '+tr('remainder','餘')+' '+remaining+' s',tr('Take '+whole+' full '+quantityName(p.id,p.value)+' ('+fmtMs(p.value*u.ms)+' s). Carry the remaining '+remaining+' s to the next unit.','取出 '+whole+' '+u.zh+'（'+fmtMs(p.value*u.ms)+' 秒），將剩下的 '+remaining+' 秒繼續轉換。'),splitVisual(p.before,p.value*p.ms,p.remain)))
  }
  return steps
 }
@@ -190,7 +190,7 @@ function renderDuration(){
   $('durSource').textContent=rows.map(r=>fmt(r.amount,3)+' '+unit(r.id).short).join(' + ');
   if(d.reveal){
    if(styles.includes(target)){const u=unit(target),res=singleValue(total,u);$('durEquals').textContent=res.approx?'≈':'=';$('durAnswer').textContent=res.html.replace(/^≈ /,'')+' '+u.short;$('durExact').textContent=res.approx?tr('Exact: ','精確值：')+res.exact:'';}
-   else{const parts=mixedParts(total,target);$('durAnswer').textContent=parts.map(p=>fmt(p.value,3)+' '+unit(p.id).short).join(' ');$('groupCards').innerHTML=parts.map(p=>'<div class="group-card"><div class="group-n">'+fmt(p.value,3)+'</div><div class="group-unit">'+esc(name(p.id))+'</div></div>').join('');}
+   else{const parts=mixedParts(total,target);$('durAnswer').textContent=parts.map(p=>fmt(p.value,3)+' '+unit(p.id).short).join(' ');$('groupCards').innerHTML=parts.map(p=>'<div class="group-card"><div class="group-n">'+fmt(p.value,3)+'</div><div class="group-unit">'+esc(quantityName(p.id,p.value))+'</div></div>').join('');}
   }else{$('durAnswer').textContent=styles.includes(target)?'? '+unit(target).short:mixedParts(total,target).map(p=>'? '+unit(p.id).short).join(' ')}
  }else{$('durSource').textContent='—';$('durAnswer').textContent='—'}
  const list=durationSteps();renderSteps('dur',d,list);
