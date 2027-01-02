@@ -135,44 +135,17 @@
         .submit-area { background-color: #fff; border: 2px dashed #bdc3c7; border-radius: 10px; padding: 15px; margin: 25px auto; display: none; max-width: 500px; text-align:center;}
         .score-display { font-size: 1.8rem; font-weight: bold; color: #27ae60; margin-top: 20px; text-align:center; }
     </style>
-</head>
+<link rel="stylesheet" href="site-shell.css?v=20270102-nav1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
 <body>
 
-<div class="nav-bar">
-    <a href="journal.html" title="Learning Journal">📒 Learning Journal</a>
-    <a href="curriculum-checklist.html" title="Victorian Curriculum Year 4–7">✅ Curriculum 4–7</a>
-    <!-- Learning Dropdown -->
-    <div class="dropdown">
-        <a href="javascript:void(0)" class="dropbtn">📚 Year 4 Math Learning ▾</a>
-        <div class="dropdown-content">
-            <a href="index.html">🍕 Fractions</a>
-            <a href="decimal.html">🎯 Decimals</a>
-            <a href="angles.html">📐 Geometry Explorer</a>
-            <a href="algebra.html">⚖️ Algebra Balance</a>
-            <a href="area.html">📏 Area & Perimeter</a>
-            <a href="practice-challenges.html">📝 Sep–Oct 2026</a>
-        </div>
-    </div>
-    
-    <!-- Games Dropdown -->
-    <div class="dropdown">
-        <a href="javascript:void(0)" class="dropbtn active">🎮 Games Playroom ▾</a>
-        <div class="dropdown-content">
-            <a href="1a2b.html">🔢 1A2B Number Game</a>
-            <a href="multiplication.html" style="background-color: #e67e22; padding-left: 25px !important;">✖️ 99 Multiplication</a>
-            <a href="logic.html">🕵️ Logic Puzzle</a>
-        </div>
-    </div>
-</div>
+<div id="ml-site-nav" data-page="multiplication.html" data-gutter="20"><a class="ml-fallback" href="home.html">Math Learning · Learning Home</a></div>
 
 <div class="container">
-    <div class="lang-switch">
-        <select id="language" onchange="changeLanguage()">
+    <div class="ml-language-source" hidden><select id="language" onchange="changeLanguage()">
             <option value="en" selected>English</option>
             <option value="zh">繁體中文</option>
             <option value="ja">日本語</option>
-        </select>
-    </div>
+        </select></div>
 
     <h2 id="text-title" style="margin-top: 20px;">✖️ Multiplication Dash</h2>
     <p id="text-subtitle">Answer before the block hits the ground! Learn from your mistakes.</p>
