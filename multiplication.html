@@ -7,8 +7,8 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f8ff;
-            color: #333;
+            background-color: var(--ml-theme-bg);
+            color: var(--ml-theme-ink);
             text-align: center;
             padding: 0 20px 40px 20px;
             margin: 0;
@@ -44,27 +44,27 @@
 
         .container {
             background-color: white; max-width: 950px; margin: 0 auto;
-            padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative;
+            padding: 30px; border-radius: 15px; box-shadow: var(--ml-theme-shadow); position: relative;
         }
         .lang-switch { position: absolute; top: 20px; right: 20px; z-index: 10; }
         .lang-switch select { font-size: 1rem; padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc; cursor: pointer; }
         
-        .section-divider { margin: 50px 0; border: 0; height: 2px; background-image: linear-gradient(to right, transparent, #bdc3c7, transparent); }
+        .section-divider { margin: 50px 0; border: 0; height: 2px; background-image: linear-gradient(to right, transparent, var(--ml-theme-border), transparent); }
 
         /* Game Settings Area */
-        .settings-panel { background-color: #ebf5fb; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .settings-panel { background-color: var(--ml-theme-soft); padding: 20px; border-radius: 10px; margin-bottom: 20px; }
         .checkbox-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 15px 0; }
         .checkbox-label {
-            background: white; border: 2px solid #3498db; padding: 8px 15px; border-radius: 20px;
-            cursor: pointer; font-weight: bold; color: #2980b9; transition: 0.2s; user-select: none;
+            background: white; border: 2px solid var(--ml-theme-primary); padding: 8px 15px; border-radius: 20px;
+            cursor: pointer; font-weight: bold; color: var(--ml-theme-primary); transition: 0.2s; user-select: none;
         }
         .checkbox-label input { display: none; }
-        .checkbox-label.checked { background: #3498db; color: white; }
+        .checkbox-label.checked { background: var(--ml-theme-primary); color: white; }
         
-        .setting-select { font-size: 1.1rem; padding: 5px; border: 1px solid #bdc3c7; border-radius: 4px; font-weight:bold; }
+        .setting-select { font-size: 1.1rem; padding: 5px; border: 1px solid var(--ml-theme-border); border-radius: 4px; font-weight:bold; }
         
-        .btn { background-color: #3498db; color: white; border: none; padding: 10px 20px; font-size: 1.2rem; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .btn:hover { background-color: #2980b9; transform: translateY(-2px); }
+        .btn { background-color: var(--ml-theme-primary); color: white; border: none; padding: 10px 20px; font-size: 1.2rem; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn:hover { background-color: var(--ml-theme-hover); transform: translateY(-2px); }
         .btn-green { background-color: #2ecc71; } .btn-green:hover { background-color: #27ae60; }
         .btn-red { background-color: #e74c3c; } .btn-red:hover { background-color: #c0392b; }
 
@@ -125,17 +125,17 @@
         .overlay-msg h3 { font-size: 2.5rem; margin: 0 0 20px 0; color: #f1c40f;}
 
         /* Quiz UI */
-        .quiz-panel { background-color: #fef9e7; padding: 25px; border-radius: 10px; margin-top: 20px; }
+        .quiz-panel { background-color: var(--ml-theme-soft); padding: 25px; border-radius: 10px; margin-top: 20px; }
         #quiz-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
-        .question-item { background-color: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 2px solid #f8c471; font-size: 1.4rem; font-weight: bold; display: flex; align-items: center; justify-content: center;}
-        .quiz-input { width: 60px; text-align: center; font-size: 1.3rem; margin: 0 5px; border: 2px solid #bdc3c7; border-radius: 4px; outline: none; padding: 5px; }
+        .question-item { background-color: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 2px solid var(--ml-theme-border); font-size: 1.4rem; font-weight: bold; display: flex; align-items: center; justify-content: center;}
+        .quiz-input { width: 60px; text-align: center; font-size: 1.3rem; margin: 0 5px; border: 2px solid var(--ml-theme-border); border-radius: 4px; outline: none; padding: 5px; }
         .quiz-input.correct { background-color: #d5f5e3; border-color: #27ae60; color: #27ae60; font-weight: bold;}
         .quiz-input.wrong { background-color: #fadedb; border-color: #e74c3c; color: #e74c3c; font-weight: bold;}
         
-        .submit-area { background-color: #fff; border: 2px dashed #bdc3c7; border-radius: 10px; padding: 15px; margin: 25px auto; display: none; max-width: 500px; text-align:center;}
+        .submit-area { background-color: #fff; border: 2px dashed var(--ml-theme-border); border-radius: 10px; padding: 15px; margin: 25px auto; display: none; max-width: 500px; text-align:center;}
         .score-display { font-size: 1.8rem; font-weight: bold; color: #27ae60; margin-top: 20px; text-align:center; }
     </style>
-<link rel="stylesheet" href="site-shell.css?v=20270102-nav1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
+<link rel="stylesheet" href="site-shell.css?v=20270102-theme1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
 <body>
 
 <div id="ml-site-nav" data-page="multiplication.html" data-gutter="20"><a class="ml-fallback" href="home.html">Math Learning · Learning Home</a></div>
