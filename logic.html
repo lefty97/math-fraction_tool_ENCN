@@ -7,8 +7,8 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f8ff;
-            color: #333;
+            background-color: var(--ml-theme-bg);
+            color: var(--ml-theme-ink);
             text-align: center;
             padding: 0 20px 40px 20px;
             margin: 0;
@@ -49,16 +49,16 @@
 
         .container {
             background-color: white; max-width: 1100px; margin: 0 auto;
-            padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative;
+            padding: 30px; border-radius: 15px; box-shadow: var(--ml-theme-shadow); position: relative;
         }
         .lang-switch { position: absolute; top: 20px; right: 20px; z-index: 10; }
         .lang-switch select { font-size: 1rem; padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc; cursor: pointer; }
         
-        .settings-bar { margin: 20px 0; padding: 15px; background: #ebf5fb; border-radius: 10px; display: inline-block;}
-        .setting-select { font-size: 1.1rem; padding: 5px; border: 1px solid #bdc3c7; border-radius: 4px; font-weight:bold; margin: 0 10px;}
+        .settings-bar { margin: 20px 0; padding: 15px; background: var(--ml-theme-soft); border-radius: 10px; display: inline-block;}
+        .setting-select { font-size: 1.1rem; padding: 5px; border: 1px solid var(--ml-theme-border); border-radius: 4px; font-weight:bold; margin: 0 10px;}
 
-        .btn { background-color: #3498db; color: white; border: none; padding: 10px 20px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 5px; }
-        .btn:hover { background-color: #2980b9; transform: translateY(-2px); }
+        .btn { background-color: var(--ml-theme-primary); color: white; border: none; padding: 10px 20px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 5px; }
+        .btn:hover { background-color: var(--ml-theme-hover); transform: translateY(-2px); }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
         .btn-green { background-color: #2ecc71; } .btn-green:hover { background-color: #27ae60; }
         .btn-red { background-color: #e74c3c; } .btn-red:hover { background-color: #c0392b; }
@@ -74,7 +74,7 @@
             flex: 1; min-width: 280px; max-width: 400px; text-align: left; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
         .clues-panel h3 { margin-top: 0; color: #d35400; border-bottom: 2px dashed #f39c12; padding-bottom: 10px; }
-        .clues-list { padding-left: 20px; font-size: 1.15rem; line-height: 1.6; color: #2c3e50; font-weight: 500;}
+        .clues-list { padding-left: 20px; font-size: 1.15rem; line-height: 1.6; color: var(--ml-theme-navy); font-weight: 500;}
         .clues-list li { margin-bottom: 12px; }
 
         /* Logic Grid */
@@ -101,16 +101,16 @@
         .cell-o { color: #2ecc71; background: #eafaf1 !important; font-size: 2rem !important; } 
 
         .status-box {
-            background: #ecf0f1; border-radius: 8px; padding: 15px; margin-bottom: 20px;
+            background: var(--ml-theme-line); border-radius: 8px; padding: 15px; margin-bottom: 20px;
             font-size: 1.2rem; font-weight: bold; width: 100%; box-sizing: border-box; min-height: 60px;
-            display: flex; align-items: center; justify-content: center; border: 2px solid #bdc3c7;
+            display: flex; align-items: center; justify-content: center; border: 2px solid var(--ml-theme-border);
         }
         .status-success { background: #d5f5e3; border-color: #27ae60; color: #27ae60; }
         .status-error { background: #fadedb; border-color: #e74c3c; color: #e74c3c; }
 
         .score-streak { margin-top: 15px; font-size: 1.2rem; font-weight: bold; color: #8e44ad; }
     </style>
-<link rel="stylesheet" href="site-shell.css?v=20270102-nav1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
+<link rel="stylesheet" href="site-shell.css?v=20270102-theme1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
 <body>
 
 <div id="ml-site-nav" data-page="logic.html" data-gutter="20"><a class="ml-fallback" href="home.html">Math Learning · Learning Home</a></div>
