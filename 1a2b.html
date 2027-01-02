@@ -7,8 +7,8 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f8ff;
-            color: #333;
+            background-color: var(--ml-theme-bg);
+            color: var(--ml-theme-ink);
             text-align: center;
             padding: 0 20px 20px 20px;
             margin: 0;
@@ -63,7 +63,7 @@
             margin: 0 auto;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: var(--ml-theme-shadow);
             position: relative;
         }
         .lang-switch {
@@ -92,16 +92,16 @@
             font-size: 1.2rem;
             padding: 8px;
             border-radius: 5px;
-            border: 1px solid #bdc3c7;
+            border: 1px solid var(--ml-theme-border);
         }
         button {
-            background-color: #2980b9;
+            background-color: var(--ml-theme-primary);
             color: white;
             border: none;
             cursor: pointer;
             transition: 0.2s;
         }
-        button:hover { background-color: #1f618d; }
+        button:hover { background-color: var(--ml-theme-hover); }
         button.reset-btn { background-color: #e74c3c; }
         button.reset-btn:hover { background-color: #c0392b; }
         table {
@@ -115,7 +115,7 @@
             border-bottom: 1px solid #ddd;
             font-size: 1.2rem;
         }
-        th { background-color: #ecf0f1; }
+        th { background-color: var(--ml-theme-line); }
         .win-message {
             color: #27ae60;
             font-size: 1.5rem;
@@ -123,7 +123,7 @@
             margin-top: 15px;
         }
     </style>
-<link rel="stylesheet" href="site-shell.css?v=20270102-nav1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
+<link rel="stylesheet" href="site-shell.css?v=20270102-theme1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
 <body>
 
 <div id="ml-site-nav" data-page="1a2b.html" data-gutter="20"><a class="ml-fallback" href="home.html">Math Learning · Learning Home</a></div>
