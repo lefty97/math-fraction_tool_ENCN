@@ -37,8 +37,7 @@
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div><div id="hint" class="hint" hidden></div><div id="solution" class="solution" hidden></div>
 <div class="nav-bottom"><button id="prev" class="secondary" data-en="← Previous" data-zh="← 上一題">← Previous</button><span id="answeredIndicator" class="side-label"></span><button id="next" class="primary" data-en="Next question →" data-zh="下一題 →">Next question →</button></div>
 </section></div>
-<section class="card summary" id="summary" hidden><div class="card-head"><h2 data-en="Review the practice set" data-zh="整組練習結果">Review the practice set</h2><button id="closeSummary" class="ghost" data-en="Hide review" data-zh="隱藏結果">Hide review</button></div><div id="summaryContent"></div>
-<form id="reportForm" class="report-panel" autocomplete="off" novalidate><h3 data-en="Send learning report" data-zh="寄送學習報告">Send learning report</h3><p class="muted" data-en="Send the current practice results, question-by-question answers, and model solutions to your teacher. You may also request an email copy for your parent or guardian." data-zh="將目前的練習結果、逐題答案與參考解答寄給老師，也可以選擇寄一份副本給家長。">Send the current practice results, question-by-question answers, and model solutions to your teacher. You may also request an email copy for your parent or guardian.</p><div class="report-fields"><div class="field"><label for="reportStudent" data-en="Student name (required)" data-zh="學生姓名（必填）">Student name (required)</label><input id="reportStudent" type="text" maxlength="60" required placeholder="Student name" autocomplete="off"></div><div class="report-parent"><label class="check-line"><input id="reportCopy" type="checkbox"><span data-en="Also send a copy to a parent / guardian" data-zh="也寄一份副本給家長">Also send a copy to a parent / guardian</span></label><div id="reportParentField" class="field" hidden><label for="reportParent" data-en="Parent / guardian email" data-zh="家長電子郵件">Parent / guardian email</label><input id="reportParent" type="email" maxlength="254" inputmode="email" autocomplete="off" placeholder="name@example.com"></div></div></div><p class="muted" data-en="The report is sent via FormSubmit only after you press Send. If you request a copy, confirm that the email address belongs to the intended parent or guardian; the same report will be sent to both recipients." data-zh="按下寄送後，報告才會透過 FormSubmit 傳送。若勾選副本，請確認信箱屬於正確的家長；老師和該家長將收到相同報告。">The report is sent via FormSubmit only after you press Send. If you request a copy, confirm that the email address belongs to the intended parent or guardian; the same report will be sent to both recipients.</p><div class="btn-row"><button type="submit" id="sendReport" class="primary" data-en="Send report to teacher" data-zh="寄送學習報告給老師">Send report to teacher</button></div><p id="reportStatus" class="status" role="status" aria-live="polite"></p></form></section>
+<section class="card summary" id="summary" hidden><div class="card-head"><h2 data-en="Review the practice set" data-zh="整組練習結果">Review the practice set</h2><button id="closeSummary" class="ghost" data-en="Hide review" data-zh="隱藏結果">Hide review</button></div><form id="reportForm" class="report-panel" autocomplete="off" novalidate><h3 data-en="Send learning report" data-zh="寄送學習報告">Send learning report</h3><p class="muted" data-en="Send the current practice results, question-by-question answers, and model solutions to your teacher. You may also request an email copy for your parent or guardian." data-zh="將目前的練習結果、逐題答案與參考解答寄給老師，也可以選擇寄一份副本給家長。">Send the current practice results, question-by-question answers, and model solutions to your teacher. You may also request an email copy for your parent or guardian.</p><div class="report-fields"><div class="field"><label for="reportStudent" data-en="Student name (required)" data-zh="學生姓名（必填）">Student name (required)</label><input id="reportStudent" type="text" maxlength="60" required placeholder="Student name" autocomplete="off"></div><div class="report-parent"><label class="check-line"><input id="reportCopy" type="checkbox"><span data-en="Also send a copy to a parent / guardian" data-zh="也寄一份副本給家長">Also send a copy to a parent / guardian</span></label><div id="reportParentField" class="field" hidden><label for="reportParent" data-en="Parent / guardian email" data-zh="家長電子郵件">Parent / guardian email</label><input id="reportParent" type="email" maxlength="254" inputmode="email" autocomplete="off" placeholder="name@example.com"></div></div></div><p class="muted" data-en="The report is sent via FormSubmit only after you press Send. If you request a copy, confirm that the email address belongs to the intended parent or guardian; the same report will be sent to both recipients." data-zh="按下寄送後，報告才會透過 FormSubmit 傳送。若勾選副本，請確認信箱屬於正確的家長；老師和該家長將收到相同報告。">The report is sent via FormSubmit only after you press Send. If you request a copy, confirm that the email address belongs to the intended parent or guardian; the same report will be sent to both recipients.</p><div class="btn-row"><button type="submit" id="sendReport" class="primary" data-en="Send report to teacher" data-zh="寄送學習報告給老師">Send report to teacher</button></div><p id="reportStatus" class="status" role="status" aria-live="polite"></p></form><div id="summaryContent" style="margin-top:18px"></div></section>
 <p class="screen-footer" data-en="Focus on the relationship between quantities, not just keywords. The variable represents the unknown starting quantity." data-zh="重點是理解數量之間的關係，而不是只找關鍵字。變數代表未知的基礎數量。">Focus on the relationship between quantities, not just keywords. The variable represents the unknown starting quantity.</p>
 </main>
 <section id="printArea" class="print-only" aria-hidden="true"></section>
@@ -179,7 +178,7 @@ function buildSet(level,topic,count){
  return level==='mixed'?shuffle(q):q;
 }
 const teacherReportEmail='anita20700@gmail.com';
-const blankReport=()=>({state:'idle',error:'',student:'',copy:false,parent:'',submitted:null});
+const blankReport=()=>({state:'idle',error:'',detail:'',student:'',copy:false,parent:'',submitted:null});
 let session={questions:[],answers:[],index:0,mode:'guided',showSummary:false,started:new Date(),report:blankReport()};
 function newAnswer(q){return{letter:q.given||q.suggest,definition:'',expression:'',checked:null,first:null,attempts:0,hint:false,hintUsed:false,solution:false,revealed:false,self:null}}
 function answered(a){return !!(a.expression.trim()&&a.definition.trim())}
@@ -307,7 +306,7 @@ function renderReportPanel(){
  let status='',cls='status';
  if(r.state==='sending')status=tr('Submitting report, please wait…','正在提交報告，請稍候…');
  if(r.state==='sent'){status=r.copy?tr('The email service accepted the report for the teacher and the parent copy. Delivery to each inbox may take a moment.','郵件服務已接收老師及家長的報告，實際送達各信箱可能需要一些時間。'):tr('The email service accepted the report for delivery to your teacher.','郵件服務已接收報告並準備寄給老師。');cls+=' good'}
- if(r.state==='error'){status=r.error==='name'?tr('Enter the student’s name.','請輸入學生姓名。'):r.error==='email'?tr('Enter one valid parent / guardian email address.','請輸入一個有效的家長電子郵件。'):tr('Delivery could not be confirmed. Please check the address, retry, or download the CSV as a backup.','無法確認寄送成功，請確認信箱、重試，或先下載 CSV 作為備份。');cls+=' bad'}
+ if(r.state==='error'){status=r.error==='name'?tr('Enter the student’s name.','請輸入學生姓名。'):r.error==='email'?tr('Enter one valid parent / guardian email address.','請輸入一個有效的家長電子郵件。'):tr('Delivery could not be confirmed. Please check the address, retry, or download the CSV as a backup.','無法確認寄送成功，請確認信箱、重試，或先下載 CSV 作為備份。');if(r.error==='delivery'&&r.detail)status+='\n'+r.detail;cls+=' bad'}
  $('reportStatus').className=cls;$('reportStatus').textContent=status;
 }
 function makeEmailReport(s,student){
@@ -337,13 +336,17 @@ $('reportForm').addEventListener('submit',async e=>{
  r.student=student;r.parent=parent;
  run.answers.forEach((a,i)=>{if(!a.checked)checkAnswerAt(i)});
  const payload=buildReportPayload(run,student,parent);
- r.state='sending';r.error='';renderReportPanel();updateProgress();
+ r.state='sending';r.error='';r.detail='';renderReportPanel();updateProgress();
  try{
  const response=await fetch('https://formsubmit.co/ajax/'+teacherReportEmail,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
  const data=await response.json().catch(()=>null);
- if(!response.ok||!(data?.success===true||data?.success==='true')||/activat|not confirmed|error/i.test(String(data?.message||'')))throw new Error('Submission not confirmed');
- r.state='sent';r.submitted=new Date();
- }catch(error){r.state='error';r.error='delivery'}
+ const message=String(data?.message||'').replace(/<[^>]*>/g,'').replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[email]').replace(/\s+/g,' ').slice(0,160);
+ const accepted=data?.success===true||String(data?.success).toLowerCase()==='true';
+ if(!response.ok||!accepted||/activat|not confirmed|error/i.test(message)){
+ r.detail='FormSubmit HTTP '+response.status+(message?' — '+message:!data?' — No JSON response':' — Submission not accepted');console.warn('Expression Lab report:',r.detail);throw new Error('Submission not confirmed');
+ }
+ r.state='sent';r.submitted=new Date();r.detail='';
+ }catch(error){r.state='error';r.error='delivery';if(!r.detail){r.detail='FormSubmit: '+(error?.name==='TypeError'?'Network request failed. Please check your connection.':'Unable to confirm submission.');console.warn('Expression Lab report:',r.detail)}}
  if(session===run)renderReportPanel()
 });
 
