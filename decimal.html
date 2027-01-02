@@ -7,8 +7,8 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f8ff;
-            color: #333;
+            background-color: var(--ml-theme-bg);
+            color: var(--ml-theme-ink);
             text-align: center;
             padding: 0 20px 40px 20px;
             margin: 0;
@@ -59,19 +59,19 @@
 
         .container {
             background-color: white; max-width: 950px; margin: 0 auto;
-            padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative;
+            padding: 30px; border-radius: 15px; box-shadow: var(--ml-theme-shadow); position: relative;
         }
         .lang-switch { position: absolute; top: 20px; right: 20px; }
         .lang-switch select { font-size: 1rem; padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc; cursor: pointer; }
-        .section-divider { margin: 50px 0; border: 0; height: 2px; background-image: linear-gradient(to right, transparent, #bdc3c7, transparent); }
+        .section-divider { margin: 50px 0; border: 0; height: 2px; background-image: linear-gradient(to right, transparent, var(--ml-theme-border), transparent); }
         
         .controls { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 1.1rem; flex-wrap: wrap; margin-top: 20px; }
-        input[type="number"], input[type="text"], select.setting-select { font-size: 1.1rem; padding: 5px; border: 1px solid #bdc3c7; border-radius: 4px; }
+        input[type="number"], input[type="text"], select.setting-select { font-size: 1.1rem; padding: 5px; border: 1px solid var(--ml-theme-border); border-radius: 4px; }
         .visual-input { width: 75px; text-align: center; font-weight: bold; }
         
-        .input-fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; background: #fff; border: 1px solid #bdc3c7; border-radius: 5px; padding: 2px 5px; margin: 0 5px;}
+        .input-fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; background: #fff; border: 1px solid var(--ml-theme-border); border-radius: 5px; padding: 2px 5px; margin: 0 5px;}
         .input-fraction input { border: none; width: 50px; text-align: center; font-size: 1.1rem; outline: none; background: transparent; padding: 0;}
-        .input-fraction .divider { width: 100%; border-top: 2px solid #333; margin: 2px 0; }
+        .input-fraction .divider { width: 100%; border-top: 2px solid var(--ml-theme-ink); margin: 2px 0; }
 
         .equation { font-size: 1.8rem; font-weight: bold; margin: 20px 0; padding: 15px; border-radius: 10px; line-height: 1.4; }
         .eq-orange { background-color: #fff9c4; color: #d35400; }
@@ -98,31 +98,31 @@
         }
         .jump-svg { position: absolute; bottom: 10px; left: 20px; width: calc(100% - 40px); height: 40px; pointer-events: none; overflow: visible; }
 
-        .quiz-panel { background-color: #fef9e7; padding: 25px; border-radius: 10px; margin-top: 20px; }
+        .quiz-panel { background-color: var(--ml-theme-soft); padding: 25px; border-radius: 10px; margin-top: 20px; }
         #quiz-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; }
-        .question-item { background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 2px solid #f9e79f; }
+        .question-item { background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 2px solid var(--ml-theme-line); }
         .question-row { font-size: 1.4rem; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
         .fraction-display { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
         .fraction-display span.num { border-bottom: 2px solid #333; padding: 0 5px; }
         .fraction-display span.den { padding: 0 5px; }
-        .quiz-input { width: 75px; text-align: center; font-size: 1.25rem; margin: 0 2px; border: 2px solid #bdc3c7; border-radius: 4px; outline: none; }
+        .quiz-input { width: 75px; text-align: center; font-size: 1.25rem; margin: 0 2px; border: 2px solid var(--ml-theme-border); border-radius: 4px; outline: none; }
         .quiz-input.correct { background-color: #d5f5e3; border-color: #27ae60; color: #27ae60; font-weight: bold;}
         .quiz-input.wrong { background-color: #fadedb; border-color: #e74c3c; color: #e74c3c; font-weight: bold;}
         
         .solution-box { background-color: #ebf5fb; color: #333; padding: 15px; margin-top: 15px; border-radius: 8px; display: none; text-align: left; line-height: 1.6; border: 1px dashed #2980b9; font-size: 1.1rem; }
         .score-display { font-size: 1.8rem; font-weight: bold; color: #27ae60; margin-top: 20px; }
 
-        .btn { background-color: #e67e22; color: white; border: none; padding: 8px 15px; font-size: 1.1rem; border-radius: 5px; cursor: pointer; transition: 0.2s; font-weight: bold;}
-        .btn:hover { background-color: #d35400; }
+        .btn { background-color: var(--ml-theme-primary); color: white; border: none; padding: 8px 15px; font-size: 1.1rem; border-radius: 5px; cursor: pointer; transition: 0.2s; font-weight: bold;}
+        .btn:hover { background-color: var(--ml-theme-hover); }
         .btn-check { background-color: #27ae60; font-size: 1.3rem; padding: 12px 30px; margin-top: 20px;}
         .btn-check:hover { background-color: #2ecc71; }
         .btn-sol { background-color: #2980b9; color: white; border: none; padding: 5px 10px; font-size: 1rem; border-radius: 5px; cursor: pointer; margin-left: 10px; display: none;}
         .btn-sol:hover { background-color: #1f618d; }
         
-        .submit-area { background-color: #fff; border: 2px dashed #bdc3c7; border-radius: 10px; padding: 15px; margin: 25px auto; display: none; max-width: 500px; }
+        .submit-area { background-color: #fff; border: 2px dashed var(--ml-theme-border); border-radius: 10px; padding: 15px; margin: 25px auto; display: none; max-width: 500px; }
         #student-name { margin-top: 15px; display: none; width: 80%; font-size: 1.2rem; padding: 8px;}
     </style>
-<link rel="stylesheet" href="site-shell.css?v=20270102-nav1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
+<link rel="stylesheet" href="site-shell.css?v=20270102-theme1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
 <body>
 
 <div id="ml-site-nav" data-page="decimal.html" data-gutter="20"><a class="ml-fallback" href="home.html">Math Learning · Learning Home</a></div>
