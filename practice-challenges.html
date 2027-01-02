@@ -9,27 +9,27 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <style>
-:root{--bg:#f0f8ff;--card:#fff;--text:#333;--muted:#7f8c8d;--line:#d6eaf8;--accent:#2980b9;--good:#27ae60;--bad:#e74c3c;--soft:#ebf5fb}
+:root{--bg:var(--ml-theme-bg);--card:#fff;--text:var(--ml-theme-ink);--muted:var(--ml-theme-muted);--line:var(--ml-theme-line);--accent:var(--ml-theme-primary);--good:#27ae60;--bad:#e74c3c;--soft:var(--ml-theme-soft)}
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);color:var(--text);padding:0 20px 40px;text-align:center}
 main{max-width:1010px;margin:0 auto;padding:0 0 48px}.practice-shell{background:white;max-width:950px;margin:0 auto;padding:30px;border-radius:15px;box-shadow:0 4px 8px rgba(0,0,0,.1);text-align:left}
 h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.sub{color:var(--muted);margin-bottom:24px;line-height:1.45}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--card);border:2px solid #d6eaf8;border-radius:10px;padding:20px;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--card);border:2px solid var(--ml-theme-line);border-radius:10px;padding:20px;box-shadow:0 2px 5px rgba(0,0,0,.05)}
 .card.homework-feature{background:#fff5dc;border:3px solid #e6a13e;box-shadow:0 5px 15px rgba(189,118,17,.18)}
 .homework-feature .homework-label{display:inline-block;background:#99500c;color:white;font-size:12px;font-weight:800;letter-spacing:.04em;padding:7px 11px;border-radius:6px;margin-bottom:12px}
 .homework-feature h2{color:#743e0c}.homework-feature p{color:#654e2d}.homework-feature .btn{background:#b85d0d}.homework-feature .btn:hover{background:#904808}
-.card h2{margin:0 0 8px;font-size:21px;color:#2c3e50}.card p{color:var(--muted);line-height:1.45}.btn{border:0;border-radius:6px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer;background:#2980b9;color:white;transition:.2s}.btn:hover{background:#1f618d}
+.card h2{margin:0 0 8px;font-size:21px;color:var(--ml-theme-navy)}.card p{color:var(--muted);line-height:1.45}.btn{border:0;border-radius:6px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--ml-theme-primary);color:white;transition:.2s}.btn:hover{background:var(--ml-theme-hover)}
 .btn.secondary{background:white;color:#34495e;border:1px solid #bdc3c7}.btn.secondary:hover{background:#f4f6f6}.btn.send{background:#1abc9c}.btn.send:hover{background:#16a085}.btn:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}.topbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:16px}
-.badge{padding:9px 12px;border-radius:8px;background:#ebf5fb;font-weight:700;color:#2c3e50}.qbox{background:#fef9e7;border:2px solid #f8c471;border-radius:10px;padding:22px}
-.question{font-size:clamp(25px,5vw,38px);font-weight:700;text-align:center;padding:22px 8px;min-height:96px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;color:#d35400;background:#fff;border-radius:10px;border:1px solid #f8c471}
+.badge{padding:9px 12px;border-radius:8px;background:var(--ml-theme-soft);font-weight:700;color:var(--ml-theme-navy)}.qbox{background:var(--ml-theme-soft);border:2px solid var(--ml-theme-border);border-radius:10px;padding:22px}
+.question{font-size:clamp(25px,5vw,38px);font-weight:700;text-align:center;padding:22px 8px;min-height:96px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--ml-theme-navy);background:#fff;border-radius:10px;border:1px solid var(--ml-theme-border)}
 .cc-expression{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .cc-frac{display:inline-flex;flex-direction:column;align-items:center;min-width:58px;vertical-align:middle}
-.cc-num,.cc-den{border:2px solid transparent;background:transparent;color:#d35400;font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:3px 8px;min-width:44px;line-height:1.1}
-.cc-num:hover,.cc-den:hover{background:#ebf5fb;border-color:#85c1e9}
+.cc-num,.cc-den{border:2px solid transparent;background:transparent;color:var(--ml-theme-hover);font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:3px 8px;min-width:44px;line-height:1.1}
+.cc-num:hover,.cc-den:hover{background:var(--ml-theme-soft);border-color:var(--ml-theme-focus)}
 .cc-num.selected,.cc-den.selected{background:#fcf3cf;border-color:#f39c12;box-shadow:0 0 0 3px rgba(243,156,18,.18)}
-.cc-line{width:100%;min-width:48px;border-top:3px solid #333;margin:3px 0}
-.cc-times{font-size:1.15em;color:#34495e}
-.cc-help{text-align:center;margin:10px 0 4px;color:#7f8c8d;font-size:14px;min-height:22px}
+.cc-line{width:100%;min-width:48px;border-top:3px solid var(--ml-theme-ink);margin:3px 0}
+.cc-times{font-size:1.15em;color:var(--ml-theme-navy)}
+.cc-help{text-align:center;margin:10px 0 4px;color:var(--ml-theme-muted);font-size:14px;min-height:22px}
 .cc-help.success{color:#27ae60;font-weight:700}.cc-help.error{color:#e74c3c;font-weight:700}
 .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:end}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
 input,select{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:white;color:var(--text)}
@@ -39,11 +39,11 @@ input{width:130px;text-align:center}.setting{display:flex;gap:10px;align-items:e
 .result{text-align:center}.scorebig{font-size:44px;font-weight:800;margin:8px 0}.note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 .frac-answer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin-right:6px}.frac-answer .line{height:2px;background:var(--text);width:130px}.frac-answer input{width:130px}
 .smart{margin:14px auto 0;max-width:680px;border:1px dashed #f39c12;border-radius:8px;background:#fffde7;padding:12px 14px;text-align:center;color:#7f8c8d;line-height:1.5}.smart strong{color:#d35400}
-.send-box{max-width:520px;margin:18px auto 0;padding:16px;border:1px dashed var(--line);border-radius:12px;background:#fafafa}.send-box input{width:min(300px,100%);margin:8px auto 12px;display:block}.status{min-height:22px;margin-top:10px;font-weight:700}
-.fraction-algebra-panel{margin-top:14px;background:#fff;padding:12px;border:2px solid #d6eaf8;border-radius:10px}.fraction-algebra-frame{width:100%;height:820px;border:0;display:block;background:white;border-radius:9px}.balance-tools{margin-top:14px;text-align:center}.balance-panel{margin-top:16px;background:#fff;border:2px solid #d6eaf8;border-radius:10px;padding:16px}
-.balance-equation{font-size:1.8rem;font-weight:700;color:#d35400;background:#fef9e7;border:2px solid #f8c471;border-radius:10px;padding:12px;text-align:center;margin-bottom:12px}
-.balance-wrap{position:relative;width:100%;height:330px;background:#fafafa;border:1px solid #ecf0f1;border-radius:10px;overflow:hidden}
-.balance-controls{background:#ebf5fb;padding:14px;border-radius:10px;margin-top:12px;text-align:center}.balance-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.send-box{max-width:520px;margin:18px auto 0;padding:16px;border:1px dashed var(--line);border-radius:12px;background:var(--ml-theme-surface)}.send-box input{width:min(300px,100%);margin:8px auto 12px;display:block}.status{min-height:22px;margin-top:10px;font-weight:700}
+.fraction-algebra-panel{margin-top:14px;background:#fff;padding:12px;border:2px solid var(--ml-theme-line);border-radius:10px}.fraction-algebra-frame{width:100%;height:820px;border:0;display:block;background:white;border-radius:9px}.balance-tools{margin-top:14px;text-align:center}.balance-panel{margin-top:16px;background:#fff;border:2px solid var(--ml-theme-line);border-radius:10px;padding:16px}
+.balance-equation{font-size:1.8rem;font-weight:700;color:var(--ml-theme-navy);background:var(--ml-theme-soft);border:2px solid var(--ml-theme-border);border-radius:10px;padding:12px;text-align:center;margin-bottom:12px}
+.balance-wrap{position:relative;width:100%;height:330px;background:var(--ml-theme-surface);border:1px solid var(--ml-theme-line);border-radius:10px;overflow:hidden}
+.balance-controls{background:var(--ml-theme-soft);padding:14px;border-radius:10px;margin-top:12px;text-align:center}.balance-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
 .balance-row .btn{min-width:72px}.balance-hint{margin:10px auto 0;max-width:700px;background:#f5eef8;color:#8e44ad;border-left:5px solid #9b59b6;border-radius:8px;padding:10px 14px;font-weight:700;text-align:left}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.progress{grid-template-columns:repeat(5,1fr)}.controls{align-items:stretch}.field{width:100%}input,select{width:100%}.btn{width:100%}.setting{width:100%}.frac-answer{width:100%;margin:0}.frac-answer input,.frac-answer .line{width:min(220px,80vw)}}
 
@@ -55,7 +55,7 @@ input{width:130px;text-align:center}.setting{display:flex;gap:10px;align-items:e
 .dropdown-content a{display:block!important;margin:0!important;padding:12px 20px!important;border-radius:0!important;text-align:left!important;font-size:1.05rem!important;border-bottom:1px solid #34495e}
 .dropdown-content a:last-child{border-bottom:none}.dropdown-content a:hover{background-color:#e67e22!important;padding-left:25px!important}.dropdown:hover .dropdown-content{display:block}
 </style>
-<link rel="stylesheet" href="site-shell.css?v=20270102-nav1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
+<link rel="stylesheet" href="site-shell.css?v=20270102-theme1"><script defer src="site-nav.js?v=20270102-nav1"></script></head>
 <body>
 
 <div id="ml-site-nav" data-page="practice-challenges.html" data-gutter="20"><a class="ml-fallback" href="home.html">Math Learning · Learning Home</a></div>
